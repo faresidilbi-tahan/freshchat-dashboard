@@ -354,19 +354,19 @@ function render() {
     k(`Past ${H} right now`, late.length, late.length ? `${late.length - lateFree} assigned, ${lateFree} unassigned` : 'Nobody is waiting that long', late.length)
     + k('Waiting right now', waiting.length, `${waiting.filter(c => c.agent === 'Unassigned').length} unassigned`)
     + k('Chats in period', inPeriod.length, `${done.length} completed, ${replied.length} replied`)
-    + k(`Passed ${H} in period`, lateLog.length, `${lateLog.filter(l => l.agent !== 'Unassigned').length} assigned, ${lateLog.filter(l => l.agent === 'Unassigned').length} unassigned`)
+    + k('Late in total', lateLog.length, `${lateLog.filter(l => l.agent !== 'Unassigned').length} assigned, ${lateLog.filter(l => l.agent === 'Unassigned').length} unassigned`)
     + k('Typical reply time', med === null ? '–' : dur(med), med === null ? 'No replies in period' : `median of ${plural(replies.length, 'reply').replace('replys', 'replies')}`);
 
   // Agents
-  const rows = {}, get = n => rows[n] ||= { n, chats: 0, wait: 0, late: 0, log: 0, done: 0, r: [] };
+  const rows = {}, get = n => rows[n] ||= { n, chats: 0, wait: 0, log: 0, done: 0, r: [] };
   inPeriod.forEach(c => get(c.agent).chats++);
   done.forEach(c => get(c.agent).done++);
-  waiting.forEach(c => { get(c.agent).wait++; if (c.late) get(c.agent).late++; });
+  waiting.forEach(c => { get(c.agent).wait++; });
   lateLog.forEach(l => get(l.agent).log++);
   replies.forEach(r => get(r[1]).r.push(r[2]));
-  const list = Object.values(rows).sort((x, y) => y.late - x.late || y.wait - x.wait || y.chats - x.chats);
-  $('agents').innerHTML = list.length ? `<thead><tr><th>Agent</th><th class="n">Chats</th><th class="n">Completed</th><th class="n">Waiting now</th><th class="n">Past ${H} now</th><th class="n">Passed ${H} in period</th><th class="n">Typical reply</th></tr></thead><tbody>`
-    + list.map(r => `<tr><td class="who">${agentCell(r.n)}</td><td class="n" data-l="Chats">${r.chats}</td><td class="n" data-l="Completed">${r.done}</td><td class="n" data-l="Waiting">${r.wait}</td><td class="n" data-l="Past ${H}">${r.late ? `<span class="pill late">${r.late}</span>` : 0}</td><td class="n" data-l="Passed ${H}">${r.log}</td><td class="n" data-l="Reply">${r.r.length ? dur(median(r.r)) : '–'}</td></tr>`).join('') + '</tbody>'
+  const list = Object.values(rows).sort((x, y) => y.wait - x.wait || y.chats - x.chats);
+  $('agents').innerHTML = list.length ? `<thead><tr><th>Agent</th><th class="n">Chats</th><th class="n">Completed</th><th class="n">Waiting now</th><th class="n">Late in total</th><th class="n">Typical reply</th></tr></thead><tbody>`
+    + list.map(r => `<tr><td class="who">${agentCell(r.n)}</td><td class="n" data-l="Chats">${r.chats}</td><td class="n" data-l="Completed">${r.done}</td><td class="n" data-l="Waiting">${r.wait}</td><td class="n" data-l="Late in total">${r.log}</td><td class="n" data-l="Reply">${r.r.length ? dur(median(r.r)) : '–'}</td></tr>`).join('') + '</tbody>'
     : '<tbody><tr><td class="empty">No chats match these filters.</td></tr></tbody>';
 
   // Sources

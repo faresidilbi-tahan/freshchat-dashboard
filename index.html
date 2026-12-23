@@ -251,7 +251,7 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
     <section class="card">
       <div class="listhead"><h2>Chats <small id="count"></small></h2>
         <div class="seg" id="view" role="group" aria-label="Show">
-          <button data-v="all">All</button><button data-v="waiting">Waiting</button><button data-v="late" id="lateBtn">Late</button><button data-v="replied">Replied</button><button data-v="done">Completed</button>
+          <button data-v="all">All</button><button data-v="waiting">Waiting</button><button data-v="late" id="lateBtn">Late, not answered</button><button data-v="replied">Replied</button><button data-v="done">Completed</button>
         </div>
       </div>
       <div class="scroll"><table id="chats" class="stack"></table></div>
@@ -395,10 +395,10 @@ function render() {
 
   // Chats. Waiting and late chats show whatever the period, so none get missed
   const chats = f.view === 'lateall' ? lateLog : f.view === 'late' ? lateLog.filter(l => l.todo) : f.view === 'waiting' ? [...waiting].sort((x, y) => y.wait - x.wait) : [...(f.view === 'done' ? done : f.view === 'replied' ? replied : inPeriod)].sort((x, y) => y.at.localeCompare(x.at));
-  $('count').textContent = f.view === 'lateall' ? chats.length + ' late in total, answered or not' : f.view === 'waiting' ? chats.length + ', any date, longest wait first' : chats.length;
+  $('count').textContent = f.view === 'lateall' ? chats.length + ' late in total, answered or not' : f.view === 'late' ? chats.length + ' past ' + H + ', still not answered' : f.view === 'waiting' ? chats.length + ', any date, longest wait first' : chats.length;
   $('chats').innerHTML = chats.length ? '<thead><tr><th>Customer</th><th>Last customer message</th><th>Time</th><th>Agent</th><th>Status</th><th>Source</th><th>Reply</th></tr></thead><tbody>'
     + chats.slice(0, shown).map(c => `<tr${c.missing ? '' : ` class="click" tabindex="0" data-id="${esc(c.id)}"`}><td><div class="who" dir="auto">${esc(c.customer) || 'No name'}</div><div class="sub">${esc(c.phone)}</div></td><td><div class="msg" dir="auto">${esc(c.last)}</div></td><td class="sub">${when(c.at)}</td><td>${agentCell(c.agent)}</td><td>${esc(c.status)}</td><td>${esc(c.source)}</td><td>${c.pill ? `<span class="pill ${c.pill[0]}">${c.pill[1]}</span>` : statePill(c)}</td></tr>`).join('') + '</tbody>'
-    : `<tbody><tr><td class="empty">${f.view === 'done' ? 'No completed chats in this period.' : f.view === 'waiting' ? 'Nobody is waiting. All caught up.' : f.view === 'late' ? 'No late chats waiting. All caught up.' : 'No chats match these filters.'}</td></tr></tbody>`;
+    : `<tbody><tr><td class="empty">${f.view === 'done' ? 'No completed chats in this period.' : f.view === 'waiting' ? 'Nobody is waiting. All caught up.' : f.view === 'late' ? 'Every late chat has been answered or closed.' : 'No chats match these filters.'}</td></tr></tbody>`;
   $('more').hidden = chats.length <= shown;
 }
 

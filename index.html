@@ -67,11 +67,9 @@ select option{background:var(--solid);color:var(--text)}
 .err{color:var(--red);margin:0;min-height:21px}
 
 /* Top bar */
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 24px;background:var(--glass-2);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid var(--line)}
-header img{height:26px;width:auto}
-header h1{font-size:17px;font-weight:900;margin:0}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px max(24px,calc((100% - 1440px)/2 + 24px));background:var(--glass-2);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid var(--line)}
+header img{height:42px;width:auto;display:block}
 #updated{color:var(--muted);font-size:13px;margin-left:auto}
-[data-theme="dark"] .logo{background:#fff;border-radius:6px;padding:4px 7px;height:32px}
 .seg{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--chip)}
 .seg button{border:0;background:none;border-radius:7px;height:28px;padding:0 11px;font-size:13px;font-weight:700;color:var(--muted)}
 .seg button:hover{color:var(--text)}
@@ -160,7 +158,6 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
 <div id="app" hidden>
   <header>
     <img class="logo" src="https://cdn.shopify.com/s/files/1/0605/6568/4403/files/Tahans_logo.png?v=1794560448" alt="Abed Tahan">
-    <h1>Freshchat</h1>
     <span id="updated"></span>
     <button class="btn" id="refresh">Refresh</button>
     <div class="seg" id="theme" role="group" aria-label="Theme">

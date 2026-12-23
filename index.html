@@ -88,6 +88,9 @@ main{max-width:1440px;margin:0 auto;padding:20px 24px 60px;display:grid;grid-tem
 .kpi span{color:var(--muted);font-size:13px;font-weight:700}
 .kpi b{display:block;font-size:30px;line-height:1.25;font-weight:900}
 .kpi b.hot{color:var(--red)}
+button.kpi{background:none;border-width:0 0 0 1px;border-style:solid;border-color:var(--line);text-align:left;font:inherit;line-height:1.5}
+button.kpi:hover,button.kpi[aria-pressed=true]{background:var(--lav)}
+.kpi em{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--purple)}
 .kpi small{color:var(--muted);font-size:13px}
 
 .two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -141,7 +144,7 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
 .b.auto{align-self:flex-end;}
 .b.auto p{background:var(--lav);border-radius:14px 4px 14px 14px}
 
-@media (max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.kpi{border-left:0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0;grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.kpi,button.kpi{border-width:1px 0 0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0;grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){
   input,select{font-size:16px} /* stops iPhone zooming in on tap */
   .btn,select,input{height:44px}
@@ -369,7 +372,7 @@ function render() {
     k(`Past ${H} right now`, late.length, late.length ? `${late.length - lateFree} assigned, ${lateFree} unassigned` : 'Nobody is waiting that long', late.length)
     + k('Waiting right now', waiting.length, `${waiting.filter(c => c.agent === 'Unassigned').length} unassigned`)
     + k('Chats in period', inPeriod.length, `${done.length} completed, ${replied.length} replied`)
-    + k('Late in total', lateLog.length, `${lateLog.filter(l => l.todo).length} still waiting, ${lateLog.filter(l => !l.todo).length} closed or answered`)
+    + `<button class="kpi open" id="lateAll" aria-pressed="${f.view === 'lateall'}"><span>Late in total</span><b>${lateLog.length}</b><small>${lateLog.filter(l => l.todo).length} still waiting, ${lateLog.filter(l => !l.todo).length} closed or answered</small><em>View chats</em></button>`
     + k('Typical reply time', med === null ? '–' : dur(med), med === null ? 'No replies in period' : `median of ${plural(replies.length, 'reply').replace('replys', 'replies')}`);
 
   // Agents
@@ -391,8 +394,8 @@ function render() {
     `<div class="bar" title="${esc(n)}: ${plural(v, 'chat')}"><div><span>${esc(n)}</span><span><b>${v}</b> <span class="sub">${Math.round(v / inPeriod.length * 100)}%</span></span></div><i style="--w:${v / max * 100}%"></i></div>`).join('') || '<div class="empty">No chats in this period.</div>';
 
   // Chats. Waiting and late chats show whatever the period, so none get missed
-  const chats = f.view === 'late' ? lateLog.filter(l => l.todo) : f.view === 'waiting' ? [...waiting].sort((x, y) => y.wait - x.wait) : [...(f.view === 'done' ? done : f.view === 'replied' ? replied : inPeriod)].sort((x, y) => y.at.localeCompare(x.at));
-  $('count').textContent = f.view === 'waiting' ? chats.length + ', any date, longest wait first' : chats.length;
+  const chats = f.view === 'lateall' ? lateLog : f.view === 'late' ? lateLog.filter(l => l.todo) : f.view === 'waiting' ? [...waiting].sort((x, y) => y.wait - x.wait) : [...(f.view === 'done' ? done : f.view === 'replied' ? replied : inPeriod)].sort((x, y) => y.at.localeCompare(x.at));
+  $('count').textContent = f.view === 'lateall' ? chats.length + ' late in total, answered or not' : f.view === 'waiting' ? chats.length + ', any date, longest wait first' : chats.length;
   $('chats').innerHTML = chats.length ? '<thead><tr><th>Customer</th><th>Last customer message</th><th>Time</th><th>Agent</th><th>Status</th><th>Source</th><th>Reply</th></tr></thead><tbody>'
     + chats.slice(0, shown).map(c => `<tr${c.missing ? '' : ` class="click" tabindex="0" data-id="${esc(c.id)}"`}><td><div class="who" dir="auto">${esc(c.customer) || 'No name'}</div><div class="sub">${esc(c.phone)}</div></td><td><div class="msg" dir="auto">${esc(c.last)}</div></td><td class="sub">${when(c.at)}</td><td>${agentCell(c.agent)}</td><td>${esc(c.status)}</td><td>${esc(c.source)}</td><td>${c.pill ? `<span class="pill ${c.pill[0]}">${c.pill[1]}</span>` : statePill(c)}</td></tr>`).join('') + '</tbody>'
     : `<tbody><tr><td class="empty">${f.view === 'done' ? 'No completed chats in this period.' : f.view === 'waiting' ? 'Nobody is waiting. All caught up.' : f.view === 'late' ? 'No late chats waiting. All caught up.' : 'No chats match these filters.'}</td></tr></tbody>`;
@@ -438,6 +441,7 @@ $('period').onclick = e => { if (!e.target.dataset.v) return; f.period = e.targe
 for (const id of ['from', 'to']) $(id).onchange = () => { f.from = $('from').value; f.to = $('to').value; f.period = f.from || f.to ? 'custom' : 'today'; shown = 50; render(); };
 for (const [id, key] of [['fAgent', 'agent'], ['fSource', 'source'], ['fStatus', 'status']]) $(id).onchange = e => { f[key] = e.target.selectedIndex ? e.target.value : ''; shown = 50; render(); };
 $('q').oninput = e => { f.q = e.target.value; shown = 50; render(); };
+$('kpis').onclick = e => { if (!e.target.closest('#lateAll')) return; f.view = f.view === 'lateall' ? 'all' : 'lateall'; shown = 50; render(); if (f.view === 'lateall') $('chats').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 $('view').onclick = e => { if (!e.target.dataset.v) return; f.view = e.target.dataset.v; shown = 50; render(); };
 $('more').onclick = () => { shown += 50; render(); };
 $('chats').onclick = e => { const r = e.target.closest('tr[data-id]'); if (r) openChat(r.dataset.id); };

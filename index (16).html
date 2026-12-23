@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Freshchat Dashboard</title>
+<script>
+(function(){var p='light';try{p=localStorage.getItem('at-theme')||'light'}catch(e){}
+var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F2F9;--text:#14161C;--text2:#3E424D;--muted:#5F6372;
+  --purple:#6C47FF;--purple-d:#5A35F0;
+  --glass:rgba(255,255,255,.52);--glass-2:rgba(255,255,255,.66);--solid:#FBFAFE;
+  --gb:rgba(255,255,255,.75);--hi:rgba(255,255,255,.9);
+  --line:rgba(24,22,48,.10);--line2:rgba(24,22,48,.06);
+  --hover:rgba(108,71,255,.06);--track:rgba(24,22,48,.07);--chip:rgba(24,22,48,.06);--input:rgba(255,255,255,.65);
+  --lav:rgba(108,71,255,.10);--lav-line:rgba(108,71,255,.30);
+  --green:#15803D;--green-bg:rgba(22,163,74,.11);--red:#C9313A;--red-bg:rgba(229,72,77,.11);--amber:#A34A08;--amber-bg:rgba(245,165,36,.16);
+  --shadow:0 10px 30px rgba(40,30,110,.07),0 1px 2px rgba(40,30,110,.04);
+  --blob1:rgba(108,71,255,.30);--blob2:rgba(56,189,248,.26);--blob3:rgba(236,72,153,.18);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#07070E;--text:#ECECF5;--text2:#C9CBD8;--muted:#9A9DB0;
+  --purple:#8F75FF;--purple-d:#6A48FF;
+  --glass:rgba(255,255,255,.045);--glass-2:rgba(16,16,30,.6);--solid:#12121E;
+  --gb:rgba(255,255,255,.09);--hi:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.06);
+  --hover:rgba(139,108,255,.10);--track:rgba(255,255,255,.08);--chip:rgba(255,255,255,.08);--input:rgba(255,255,255,.05);
+  --lav:rgba(124,92,255,.18);--lav-line:rgba(124,92,255,.42);
+  --green:#22C55E;--green-bg:rgba(34,197,94,.14);--red:#F87075;--red-bg:rgba(242,85,90,.16);--amber:#F5A524;--amber-bg:rgba(245,165,36,.14);
+  --shadow:0 10px 34px rgba(0,0,0,.35);
+  --blob1:rgba(108,71,255,.32);--blob2:rgba(56,189,248,.14);--blob3:rgba(236,72,153,.12);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--track) transparent}
+[hidden]{display:none!important}
+body{margin:0;font:14px/1.5 Lato,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-height:100vh}
+body::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;background:
+  radial-gradient(38% 32% at 12% 8%,var(--blob1),transparent 70%),radial-gradient(32% 30% at 88% 18%,var(--blob2),transparent 70%),
+  radial-gradient(42% 38% at 62% 96%,var(--blob3),transparent 70%);animation:drift 32s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(3%,-2%,0) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--gb);border-radius:14px;box-shadow:var(--shadow),inset 0 1px 0 var(--hi)}
+.btn,select,input{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--input);padding:0 12px}
+select option{background:var(--solid);color:var(--text)}
+.btn:hover{background:var(--hover);border-color:var(--lav-line)}
+.btn.main{background:#6C47FF;border-color:#6C47FF;color:#fff;font-weight:700}
+.btn.main:hover{background:#5A35F0}
+
+/* Sign in */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{width:100%;max-width:360px;padding:30px;display:grid;gap:14px}
+#login img{width:160px}
+#login h1{margin:6px 0 0;font-size:20px;font-weight:900}
+#login label{font-weight:700;font-size:13px}
+#login input,#login .btn{height:42px;width:100%}
+.err{color:var(--red);margin:0;min-height:21px}
+
+/* Top bar */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 24px;background:var(--glass-2);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid var(--line)}
+header img{height:26px;width:auto}
+header h1{font-size:17px;font-weight:900;margin:0}
+#updated{color:var(--muted);font-size:13px;margin-left:auto}
+[data-theme="dark"] .logo{background:#fff;border-radius:6px;padding:4px 7px;height:32px}
+.seg{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--chip)}
+.seg button{border:0;background:none;border-radius:7px;height:28px;padding:0 11px;font-size:13px;font-weight:700;color:var(--muted)}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--glass-2);color:var(--purple);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+main{max-width:1440px;margin:0 auto;padding:20px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters input[type=search]{flex:1 1 220px;min-width:180px}
+.dates{display:flex;gap:6px;align-items:center;color:var(--muted)}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr)}
+.kpi{padding:18px 20px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi span{color:var(--muted);font-size:13px;font-weight:700}
+.kpi b{display:block;font-size:30px;line-height:1.25;font-weight:900}
+.kpi b.hot{color:var(--red)}
+.kpi small{color:var(--muted);font-size:13px}
+
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
+.card h2{font-size:15px;font-weight:900;margin:0;padding:16px 20px 12px}
+.card h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--muted);text-align:left;font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+th:first-child,td:first-child{padding-left:20px}
+th:last-child,td:last-child{padding-right:20px}
+tbody tr:last-child td{border-bottom:0}
+.n{text-align:right}
+tr.click{cursor:pointer}
+tr.click:hover{background:var(--hover)}
+.who{font-weight:700}
+.sub{color:var(--muted);font-size:13px;white-space:nowrap}
+.msg{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2)}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--chip);color:var(--text2)}
+.pill.late{background:var(--red-bg);color:var(--red)}
+.pill.wait{background:var(--amber-bg);color:var(--amber)}
+.pill.ok{background:var(--green-bg);color:var(--green)}
+.un{color:var(--red);font-weight:700}
+.bars{padding:2px 20px 18px;display:grid;gap:13px}
+.bar div{display:flex;justify-content:space-between;margin-bottom:5px}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--purple);border-radius:0 4px 4px 0}
+.listhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px 10px}
+.listhead h2{padding:0;margin-right:auto}
+.empty{padding:34px 20px;text-align:center;color:var(--muted)}
+#more{display:block;margin:14px auto}
+.notice{padding:12px 18px;color:var(--red)}
+
+/* Conversation */
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--solid);color:var(--text);box-shadow:-20px 0 60px rgba(20,10,60,.25)}
+dialog::backdrop{background:rgba(10,8,30,.38)}
+.drawer{display:flex;flex-direction:column;height:100%}
+.dh{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.dh div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dh h2{margin:0;font-size:18px;font-weight:900;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.talk{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.day{align-self:center;color:var(--muted);font-size:12px;font-weight:700;margin:6px 0}
+.b{max-width:82%;align-self:flex-start}
+.b p{margin:0;padding:9px 13px;border-radius:4px 14px 14px 14px;background:var(--chip);overflow-wrap:anywhere;white-space:pre-wrap}
+.b small{display:block;color:var(--muted);font-size:12px;margin:3px 4px 0}
+.b.agent{align-self:flex-end}
+.b.agent p{background:#6C47FF;color:#fff;border-radius:14px 4px 14px 14px}
+.b.agent small{text-align:right}
+.b.auto{align-self:flex-end;}
+.b.auto p{background:var(--lav);border-radius:14px 4px 14px 14px}
+
+@media (max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.kpi{border-left:0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0;grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){header{flex-wrap:wrap;padding:12px 16px;gap:10px}#updated{order:9;width:100%;margin:0}header .seg{margin-left:auto}main{padding:14px 14px 40px}.filters select{flex:1 1 40%}.dates{width:100%}.dates input{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <form class="card">
+    <img class="logo" src="https://cdn.shopify.com/s/files/1/0605/6568/4403/files/Tahans_logo.png?v=1794560448" alt="Abed Tahan">
+    <h1>Freshchat Dashboard</h1>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn main" id="enter">Open dashboard</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <img class="logo" src="https://cdn.shopify.com/s/files/1/0605/6568/4403/files/Tahans_logo.png?v=1794560448" alt="Abed Tahan">
+    <h1>Freshchat</h1>
+    <span id="updated"></span>
+    <button class="btn" id="refresh">Refresh</button>
+    <div class="seg" id="theme" role="group" aria-label="Theme">
+      <button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="system">Auto</button>
+    </div>
+    <button class="btn" id="out">Log out</button>
+  </header>
+  <main>
+    <div class="card notice" id="notice" role="alert" hidden></div>
+    <div class="filters">
+      <div class="seg" id="period" role="group" aria-label="Period">
+        <button data-v="today">Today</button><button data-v="7">7 days</button><button data-v="30">30 days</button><button data-v="all">All</button>
+      </div>
+      <div class="dates"><input type="date" id="from" aria-label="From date"> to <input type="date" id="to" aria-label="To date"></div>
+      <select id="fAgent" aria-label="Agent"></select>
+      <select id="fSource" aria-label="Source"></select>
+      <select id="fStatus" aria-label="Status"></select>
+      <input type="search" id="q" placeholder="Search name, phone or message" aria-label="Search">
+    </div>
+    <section class="card kpis" id="kpis"></section>
+    <div class="two">
+      <section class="card"><h2>Agents</h2><div class="scroll"><table id="agents"></table></div></section>
+      <section class="card"><h2>Chats by source</h2><div class="bars" id="sources"></div></section>
+    </div>
+    <section class="card">
+      <div class="listhead"><h2>Chats <small id="count"></small></h2>
+        <div class="seg" id="view" role="group" aria-label="Show">
+          <button data-v="all">All</button><button data-v="waiting">Waiting</button><button data-v="late" id="lateBtn">Past 4h</button>
+        </div>
+      </div>
+      <div class="scroll"><table id="chats"></table></div>
+      <button class="btn" id="more" hidden>Show more</button>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dName"><div class="drawer">
+  <div class="dh"><div><h2 id="dName" dir="auto"></h2><button class="btn" id="dClose">Close</button></div><div class="sub" id="dSub"></div><div class="tags" id="dTags"></div></div>
+  <div class="talk" id="talk" tabindex="0"></div>
+</div></dialog>
+
+<script>
+const API_URL = 'https://n8n.srv838782.hstgr.cloud/webhook/freshchat-dashboard';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pass = '', data = null, shown = 50, openId = '';
+const f = { period: 'today', from: '', to: '', agent: '', source: '', status: '', q: '', view: 'all' };
+try { pass = sessionStorage.getItem('fc-pass') || ''; } catch (e) {}
+
+// ---------- Data ----------
+async function call(extra = {}) {
+  let r;
+  try { r = await fetch(API_URL, { method: 'POST', body: new URLSearchParams({ password: pass, ...extra }) }); }
+  catch (e) { throw new Error('Can\'t reach n8n. Check that the "Freshchat dashboard data" workflow is published.'); }
+  if (r.status === 401) throw new Error('password');
+  if (!r.ok) throw new Error('n8n returned an error (' + r.status + '). Open Executions in n8n to see it.');
+  const j = await r.json().catch(() => null);
+  if (!j || !j.ok) throw new Error('n8n sent back no data. Open Executions in n8n to see why.');
+  return j;
+}
+async function load() {
+  $('refresh').disabled = true; $('refresh').textContent = 'Loading…';
+  try {
+    data = await call();
+    try { sessionStorage.setItem('fc-pass', pass); } catch (e) {}
+    $('login').hidden = true; $('app').hidden = false; $('notice').hidden = true;
+    fillFilters(); render();
+  } catch (e) {
+    if (e.message === 'password') { signOut('Wrong password. Try again.'); }
+    else if (data) { $('notice').textContent = e.message + ' The numbers below are from the last refresh.'; $('notice').hidden = false; }
+    else { showLogin(e.message); }
+  }
+  $('refresh').disabled = false; $('refresh').textContent = 'Refresh';
+}
+function showLogin(msg = '') { $('app').hidden = true; $('login').hidden = false; $('loginErr').textContent = msg; $('pw').focus(); }
+function signOut(msg) { pass = ''; data = null; try { sessionStorage.removeItem('fc-pass'); } catch (e) {} $('pw').value = ''; if ($('dlg').open) $('dlg').close(); showLogin(msg); }
+
+// ---------- Helpers ----------
+const shift = (day, n) => { const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const range = () => {
+  const today = data.now.slice(0, 10);
+  if (f.period === 'today') return [today, today];
+  if (f.period === '7' || f.period === '30') return [shift(today, 1 - f.period), today];
+  if (f.period === 'custom') return [f.from || '0000', f.to || '9999'];
+  return ['0000', '9999'];
+};
+const dur = m => m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : '');
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), i = s.length >> 1; return Math.round(s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2); };
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dayName = d => +d.slice(8, 10) + ' ' + MONTHS[+d.slice(5, 7) - 1];
+const when = t => !t ? '' : t.slice(0, 10) === data.now.slice(0, 10) ? 'Today ' + t.slice(11) : dayName(t) + ' ' + t.slice(11);
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const agentCell = a => a === 'Unassigned' ? '<span class="un">Unassigned</span>' : esc(a);
+const statePill = c => c.late ? `<span class="pill late">Late: ${dur(c.wait)}</span>` : c.waiting ? `<span class="pill wait">Waiting ${dur(c.wait)}</span>` : c.status === 'Resolved' ? '<span class="pill ok">Resolved</span>' : '<span class="pill">Replied</span>';
+
+function fillFilters() {
+  const set = (id, key, label, values) => {
+    if (f[key] && !values.includes(f[key])) values.push(f[key]);
+    $(id).innerHTML = `<option value="">${label}</option>` + [...new Set(values)].sort().map(v => `<option${v === f[key] ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  };
+  set('fAgent', 'agent', 'All agents', data.chats.map(c => c.agent));
+  set('fSource', 'source', 'All sources', data.chats.map(c => c.source));
+  set('fStatus', 'status', 'All statuses', data.chats.map(c => c.status).filter(Boolean));
+}
+
+// ---------- Render ----------
+function render() {
+  const [a, b] = range(), inRange = d => d.slice(0, 10) >= a && d.slice(0, 10) <= b;
+  const q = f.q.trim().toLowerCase(), H = data.limit + 'h';
+  const match = c => (!f.agent || c.agent === f.agent) && (!f.source || c.source === f.source) && (!f.status || c.status === f.status)
+    && (!q || (c.customer + ' ' + c.phone + ' ' + c.last).toLowerCase().includes(q));
+  const base = data.chats.filter(match), inPeriod = base.filter(c => inRange(c.at));
+  const ids = new Set(base.map(c => c.id));
+  const waiting = base.filter(c => c.waiting), late = base.filter(c => c.late);
+  const lateLog = data.late.filter(l => inRange(l.at) && (!f.agent || l.agent === f.agent) && (!f.source || l.source === f.source) && (!(f.status || q) || ids.has(l.id)));
+  // Reply times belong to the agent who replied
+  const replies = data.chats.filter(c => (!f.source || c.source === f.source) && (!f.status || c.status === f.status) && (!q || ids.has(c.id)))
+    .flatMap(c => c.replies).filter(r => inRange(r[0]) && (!f.agent || r[1] === f.agent));
+  const lateFree = late.filter(c => c.agent === 'Unassigned').length, med = median(replies.map(r => r[2]));
+
+  $('updated').textContent = 'Updated ' + when(data.now);
+  $('lateBtn').textContent = 'Past ' + H;
+  document.querySelectorAll('#period button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === f.period));
+  document.querySelectorAll('#view button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === f.view));
+
+  const k = (label, val, note, hot) => `<div class="kpi"><span>${label}</span><b${hot ? ' class="hot"' : ''}>${val}</b><small>${note}</small></div>`;
+  $('kpis').innerHTML =
+    k(`Past ${H} right now`, late.length, late.length ? `${late.length - lateFree} assigned, ${lateFree} unassigned` : 'Nobody is waiting that long', late.length)
+    + k('Waiting right now', waiting.length, `${waiting.filter(c => c.agent === 'Unassigned').length} unassigned`)
+    + k('Chats in period', inPeriod.length, 'by last customer message')
+    + k(`Passed ${H} in period`, lateLog.length, `${lateLog.filter(l => l.agent !== 'Unassigned').length} assigned, ${lateLog.filter(l => l.agent === 'Unassigned').length} unassigned`)
+    + k('Typical reply time', med === null ? '–' : dur(med), med === null ? 'No replies in period' : `median of ${plural(replies.length, 'reply').replace('replys', 'replies')}`);
+
+  // Agents
+  const rows = {}, get = n => rows[n] ||= { n, chats: 0, wait: 0, late: 0, log: 0, r: [] };
+  inPeriod.forEach(c => get(c.agent).chats++);
+  waiting.forEach(c => { get(c.agent).wait++; if (c.late) get(c.agent).late++; });
+  lateLog.forEach(l => get(l.agent).log++);
+  replies.forEach(r => get(r[1]).r.push(r[2]));
+  const list = Object.values(rows).sort((x, y) => y.late - x.late || y.wait - x.wait || y.chats - x.chats);
+  $('agents').innerHTML = list.length ? `<thead><tr><th>Agent</th><th class="n">Chats</th><th class="n">Waiting now</th><th class="n">Past ${H} now</th><th class="n">Passed ${H} in period</th><th class="n">Typical reply</th></tr></thead><tbody>`
+    + list.map(r => `<tr><td class="who">${agentCell(r.n)}</td><td class="n">${r.chats}</td><td class="n">${r.wait}</td><td class="n">${r.late ? `<span class="pill late">${r.late}</span>` : 0}</td><td class="n">${r.log}</td><td class="n">${r.r.length ? dur(median(r.r)) : '–'}</td></tr>`).join('') + '</tbody>'
+    : '<tbody><tr><td class="empty">No chats match these filters.</td></tr></tbody>';
+
+  // Sources
+  const src = {}; inPeriod.forEach(c => src[c.source] = (src[c.source] || 0) + 1);
+  const max = Math.max(1, ...Object.values(src));
+  $('sources').innerHTML = Object.entries(src).sort((x, y) => y[1] - x[1]).map(([n, v]) =>
+    `<div class="bar" title="${esc(n)}: ${plural(v, 'chat')}"><div><span>${esc(n)}</span><span><b>${v}</b> <span class="sub">${Math.round(v / inPeriod.length * 100)}%</span></span></div><i style="--w:${v / max * 100}%"></i></div>`).join('') || '<div class="empty">No chats in this period.</div>';
+
+  // Chats. Waiting and late chats show whatever the period, so none get missed
+  const chats = f.view === 'late' ? [...late].sort((x, y) => y.wait - x.wait) : f.view === 'waiting' ? [...waiting].sort((x, y) => y.wait - x.wait) : [...inPeriod].sort((x, y) => y.at.localeCompare(x.at));
+  $('count').textContent = f.view === 'all' ? chats.length : chats.length + ', any date, longest wait first';
+  $('chats').innerHTML = chats.length ? '<thead><tr><th>Customer</th><th>Last customer message</th><th>Time</th><th>Agent</th><th>Status</th><th>Source</th><th>Reply</th></tr></thead><tbody>'
+    + chats.slice(0, shown).map(c => `<tr class="click" tabindex="0" data-id="${esc(c.id)}"><td><div class="who" dir="auto">${esc(c.customer) || 'No name'}</div><div class="sub">${esc(c.phone)}</div></td><td><div class="msg" dir="auto">${esc(c.last)}</div></td><td class="sub">${when(c.at)}</td><td>${agentCell(c.agent)}</td><td>${esc(c.status)}</td><td>${esc(c.source)}</td><td>${statePill(c)}</td></tr>`).join('') + '</tbody>'
+    : `<tbody><tr><td class="empty">${f.view === 'all' ? 'No chats match these filters.' : 'Nobody is waiting here. All caught up.'}</td></tr></tbody>`;
+  $('more').hidden = chats.length <= shown;
+}
+
+// ---------- Conversation ----------
+async function openChat(id) {
+  const c = data.chats.find(x => x.id === id); if (!c) return;
+  openId = id;
+  $('dName').textContent = c.customer || 'No name';
+  $('dSub').textContent = [c.phone, c.source].filter(Boolean).join(', ');
+  $('dTags').innerHTML = statePill(c) + `<span class="pill">${esc(c.agent)}</span>` + (c.status ? `<span class="pill">${esc(c.status)}</span>` : '');
+  $('talk').innerHTML = '<div class="empty">Loading conversation…</div>';
+  if (!$('dlg').open) $('dlg').showModal();
+  try {
+    const { messages } = await call({ chat_id: id });
+    if (openId !== id) return;
+    let day = '';
+    $('talk').innerHTML = messages.map(m => {
+      const d = m.at.slice(0, 10), head = d !== day ? `<div class="day">${dayName(d)} ${d.slice(0, 4)}</div>` : ''; day = d;
+      const who = m.who === 'customer' ? '' : m.who === 'auto' ? 'Auto reply, ' : (m.name || 'Agent') + ', ';
+      return head + `<div class="b ${m.who}"><p dir="auto">${esc(m.text)}</p><small>${esc(who)}${m.at.slice(11)}</small></div>`;
+    }).join('') || '<div class="empty">This conversation hasn\'t been saved yet. It fills in on the next 15-minute check.</div>';
+    $('talk').scrollTop = $('talk').scrollHeight;
+  } catch (e) {
+    if (e.message === 'password') return signOut('Please sign in again.');
+    if (openId === id) $('talk').innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+  }
+}
+
+// ---------- Events ----------
+$('login').querySelector('form').onsubmit = async e => {
+  e.preventDefault(); pass = $('pw').value; $('loginErr').textContent = '';
+  $('enter').disabled = true; $('enter').textContent = 'Opening…'; await load();
+  $('enter').disabled = false; $('enter').textContent = 'Open dashboard';
+};
+$('refresh').onclick = load;
+$('out').onclick = () => signOut('');
+$('period').onclick = e => { if (!e.target.dataset.v) return; f.period = e.target.dataset.v; f.from = f.to = $('from').value = $('to').value = ''; shown = 50; render(); };
+for (const id of ['from', 'to']) $(id).onchange = () => { f.from = $('from').value; f.to = $('to').value; f.period = f.from || f.to ? 'custom' : 'today'; shown = 50; render(); };
+for (const [id, key] of [['fAgent', 'agent'], ['fSource', 'source'], ['fStatus', 'status']]) $(id).onchange = e => { f[key] = e.target.selectedIndex ? e.target.value : ''; shown = 50; render(); };
+$('q').oninput = e => { f.q = e.target.value; shown = 50; render(); };
+$('view').onclick = e => { if (!e.target.dataset.v) return; f.view = e.target.dataset.v; shown = 50; render(); };
+$('more').onclick = () => { shown += 50; render(); };
+$('chats').onclick = e => { const r = e.target.closest('tr[data-id]'); if (r) openChat(r.dataset.id); };
+$('chats').onkeydown = e => { const r = e.target.closest('tr[data-id]'); if (r && e.key === 'Enter') openChat(r.dataset.id); };
+$('dClose').onclick = () => $('dlg').close();
+$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('dlg').onclose = () => { openId = ''; };
+
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const pref = () => { try { return localStorage.getItem('at-theme') || 'light'; } catch (e) { return 'light'; } };
+function theme(p) {
+  document.documentElement.setAttribute('data-theme', p === 'dark' || (p === 'system' && mq.matches) ? 'dark' : 'light');
+  document.querySelectorAll('#theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === p));
+}
+$('theme').onclick = e => { const v = e.target.dataset.v; if (!v) return; try { localStorage.setItem('at-theme', v); } catch (x) {} theme(v); };
+mq.addEventListener('change', () => theme(pref()));
+theme(pref());
+
+setInterval(() => { if (data && !document.hidden) load(); }, 5 * 60000); // refresh every 5 minutes
+pass ? load() : showLogin();
+</script>
+</body>
+</html>

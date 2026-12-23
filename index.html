@@ -119,11 +119,43 @@ tr.click:hover{background:var(--hover)}
 .bar div{display:flex;justify-content:space-between;margin-bottom:5px}
 .bar i{display:block;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
 .bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--purple);border-radius:0 4px 4px 0}
+#listCard{scroll-margin-top:80px}
 .listhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px 10px}
 .listhead h2{padding:0;margin-right:auto}
 .empty{padding:34px 20px;text-align:center;color:var(--muted)}
 #more{display:block;margin:14px auto}
 .notice{padding:12px 18px;color:var(--red)}
+
+/* Live and Performance */
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.tabs{justify-self:start}
+.tabs button{height:36px;padding:0 20px;font-size:15px}
+.kpis.four{grid-template-columns:repeat(4,1fr)}
+.kpis.six{grid-template-columns:repeat(3,1fr)}
+.kpis.six .kpi:nth-child(3n+1){border-left:0}
+.kpis.six .kpi:nth-child(n+4){border-top:1px solid var(--line)}
+button.kpi{cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+button.kpi:first-child{border-left:0}
+.kpi .d{display:block}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.bars button.bar{background:none;border:0;padding:0;text-align:left;width:100%}
+.bars button.bar:hover span:first-child{color:var(--purple);text-decoration:underline}
+.lnk{background:none;border:0;padding:0;font-weight:700;text-align:left}
+.lnk:hover{color:var(--purple);text-decoration:underline}
+.pill.s0{background:var(--green-bg);color:var(--green)}
+.pill.s1,.pill.s2{background:var(--amber-bg);color:var(--amber)}
+.pill.s3{background:var(--red-bg);color:var(--red)}
+.pill.s4{background:#C9313A;color:#fff}
+.wrap{white-space:normal}
+.inlist{padding:0 20px 12px}
+.trend{padding:4px 20px 18px}
+.plot{position:relative;display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line)}
+.plot i{flex:1;max-width:46px;margin:0 auto;border-radius:4px 4px 0 0;background:var(--purple);min-height:2px}
+.plot i.none{background:none}
+.plot hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:2px dashed var(--muted)}
+.plot em{position:absolute;right:0;font-style:normal;font-size:12px;color:var(--muted);transform:translateY(-100%);background:var(--solid);padding:0 4px;border-radius:4px}
+.xs{display:flex;gap:2px;color:var(--muted);font-size:12px;margin-top:5px}
+.xs span{flex:1;text-align:center;white-space:nowrap}
 
 /* Conversation */
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--solid);color:var(--text);box-shadow:-20px 0 60px rgba(20,10,60,.25)}
@@ -132,6 +164,8 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
 .dh{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .dh div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:start}
 .dh h2{margin:0;font-size:18px;font-weight:900;overflow-wrap:anywhere}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+#dActs:empty{display:none}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .talk{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
 .day{align-self:center;color:var(--muted);font-size:12px;font-weight:700;margin:6px 0}
@@ -144,7 +178,7 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
 .b.auto{align-self:flex-end;}
 .b.auto p{background:var(--lav);border-radius:14px 4px 14px 14px}
 
-@media (max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.kpi,button.kpi{border-width:1px 0 0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0;grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}.kpis.four,.kpis.six{grid-template-columns:1fr 1fr}.kpis.four .kpi:first-child,.kpis.six .kpi:first-child{grid-column:auto}.kpis .kpi:nth-child(2){border-top:0}.kpis{grid-template-columns:1fr 1fr}.kpi,button.kpi{border-width:1px 0 0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0;grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){
   input,select{font-size:16px} /* stops iPhone zooming in on tap */
   .btn,select,input{height:44px}
@@ -164,9 +198,13 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
   #period{order:0;width:100%}
   #extra{order:3;width:100%;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
   #extra.open{display:grid}
-  .dates{grid-column:1/-1}
+  .dates{grid-column:1/-1;width:100%}
   .dates input{flex:1;min-width:0;width:0;padding:0 8px}
-  #fStatus{grid-column:1/-1}
+  .tabs{width:100%}
+  .tabs button{height:42px}
+  .inlist{padding:0 16px 12px}
+  .kpis.six .kpi:nth-child(n){border-left:0;border-top:1px solid var(--line)}
+  .kpis.six .kpi:nth-child(-n+2){border-top:0}
   .seg button{height:38px;flex:1;padding:0 8px}
 
   .kpi{padding:13px 16px}
@@ -186,10 +224,10 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
   .stack tr:last-child{border-bottom:0}
   .stack td,.stack td:first-child,.stack td:last-child{padding:0;border:0}
   .stack td.empty{grid-column:1/-1;padding:24px 0}
-  #agents tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 4px}
-  #agents .who{grid-column:1/-1}
-  #agents .n{text-align:left;font-weight:700}
-  #agents .n::after{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--muted)}
+  .mini tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 4px}
+  .mini .who{grid-column:1/-1}
+  .mini .n{text-align:left;font-weight:700}
+  .mini .n::after{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--muted)}
   #chats tr{grid-template-columns:auto minmax(0,1fr) auto}
   #chats tr:active{background:var(--hover)}
   #chats td:nth-child(1){grid-area:1/1/2/3;min-width:0;overflow-wrap:anywhere}
@@ -232,27 +270,35 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
   </header>
   <main>
     <div class="card notice" id="notice" role="alert" hidden></div>
-    <div class="filters">
-      <div class="seg" id="period" role="group" aria-label="Period">
-        <button data-v="today">Today</button><button data-v="7">7 days</button><button data-v="30">30 days</button><button data-v="all">All</button>
+    <nav class="seg tabs" id="tabs" aria-label="Dashboard section"><button data-v="live">Live</button><button data-v="perf">Performance</button></nav>
+
+    <div id="live" class="panel">
+      <section class="card kpis four" id="lKpis"></section>
+      <div class="three">
+        <section class="card"><h2>Waiting time</h2><div class="bars" id="lBuckets"></div></section>
+        <section class="card"><h2>Agent workload</h2><div class="scroll"><table id="lAgents" class="stack mini"></table></div></section>
+        <section class="card"><h2>Channels</h2><div class="scroll"><table id="lChannels" class="stack mini"></table></div></section>
       </div>
-      <button class="btn phone" id="fBtn" aria-expanded="false" aria-controls="extra">Filters</button>
-      <div id="extra"><div class="dates"><input type="date" id="from" aria-label="From date"> to <input type="date" id="to" aria-label="To date"></div>
-      <select id="fAgent" aria-label="Agent"></select>
-      <select id="fSource" aria-label="Source"></select>
-      <select id="fStatus" aria-label="Status"></select></div>
-      <input type="search" id="q" placeholder="Search name, phone or message" aria-label="Search">
     </div>
-    <section class="card kpis" id="kpis"></section>
-    <div class="two">
-      <section class="card"><h2>Agents</h2><div class="scroll"><table id="agents" class="stack"></table></div></section>
-      <section class="card"><h2>Chats by source</h2><div class="bars" id="sources"></div></section>
+
+    <div id="perf" class="panel" hidden>
+      <div class="filters">
+        <div class="seg" id="period" role="group" aria-label="Period"><button data-v="today">Today</button><button data-v="7">7 days</button><button data-v="30">30 days</button><button data-v="all">All</button></div>
+        <div class="dates"><input type="date" id="from" aria-label="From date"> to <input type="date" id="to" aria-label="To date"></div>
+        <span class="sub wrap" id="pNote"></span>
+      </div>
+      <section class="card kpis six" id="pKpis"></section>
+      <section class="card"><h2>Median reply wait per day <small id="tNote"></small></h2><div class="trend" id="trend"></div></section>
+      <section class="card"><h2>Agents</h2><div class="scroll"><table id="pAgents" class="stack mini"></table></div></section>
+      <section class="card"><h2>Channels</h2><div class="scroll"><table id="pChannels" class="stack mini"></table></div></section>
     </div>
-    <section class="card">
-      <div class="listhead"><h2>Chats <small id="count"></small></h2>
-        <div class="seg" id="view" role="group" aria-label="Show">
-          <button data-v="all">All</button><button data-v="waiting">Waiting</button><button data-v="late" id="lateBtn">Late, not answered</button><button data-v="replied">Replied</button><button data-v="done">Completed</button>
-        </div>
+
+    <section class="card" id="listCard">
+      <div class="listhead"><h2><span id="listName"></span> <small id="count"></small></h2><div class="seg" id="view" role="group" aria-label="Show"></div></div>
+      <div class="filters inlist">
+        <input type="search" id="q" placeholder="Search name, phone or message" aria-label="Search">
+        <button class="btn phone" id="fBtn" aria-expanded="false" aria-controls="extra">Filters</button>
+        <div id="extra"><select id="fAgent" aria-label="Agent"></select><select id="fSource" aria-label="Channel"></select><select id="fBucket" aria-label="Waiting time"></select><button class="btn" id="clear">Clear</button></div>
       </div>
       <div class="scroll"><table id="chats" class="stack"></table></div>
       <button class="btn" id="more" hidden>Show more</button>
@@ -261,7 +307,7 @@ dialog::backdrop{background:rgba(10,8,30,.38)}
 </div>
 
 <dialog id="dlg" aria-labelledby="dName"><div class="drawer">
-  <div class="dh"><div><h2 id="dName" dir="auto"></h2><button class="btn" id="dClose">Close</button></div><div class="sub" id="dSub"></div><div class="tags" id="dTags"></div></div>
+  <div class="dh"><div><h2 id="dName" dir="auto"></h2><button class="btn" id="dClose">Close</button></div><div class="sub" id="dSub"></div><div class="tags" id="dActs"></div><div class="tags" id="dTags"></div></div>
   <div class="talk" id="talk" tabindex="0"></div>
 </div></dialog>
 
@@ -271,7 +317,14 @@ const API_URL = 'https://n8n.srv838782.hstgr.cloud/webhook/freshchat-dashboard';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let pass = '', data = null, shown = 50, openId = '';
-const f = { period: 'today', from: '', to: '', agent: '', source: '', status: '', q: '', view: 'all' };
+const TRACKING_START = '2026-12-23'; // older messages exist only for some chats, so reports start here
+const TARGET = 30;                   // minutes: a reply later than this counts as overdue
+const FRESHCHAT_LINK = '';           // address of a chat in Freshchat, with {id} in place of the chat ID
+const BUCKETS = [[0, 15, 'Under 15 min', 'On time'], [15, 30, '15\u201330 min', 'Reply due'], [30, 60, '30\u201360 min', 'Overdue'], [60, 240, '1\u20134 h', 'Overdue'], [240, Infinity, 'Over 4 h', 'Critical']];
+let tab = 'live';
+const blank = { live: { view: 'waiting', agent: '', source: '', bucket: '', q: '' }, perf: { view: 'all', agent: '', source: '', bucket: '', q: '' } };
+const S = { live: { ...blank.live }, perf: { ...blank.perf } };
+const f = { period: 'today', from: '', to: '' };
 try { pass = sessionStorage.getItem('fc-pass') || ''; } catch (e) {}
 
 // ---------- Data ----------
@@ -319,87 +372,141 @@ const when = t => !t ? '' : t.slice(0, 10) === data.now.slice(0, 10) ? 'Today ' 
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const agentCell = a => a === 'Unassigned' ? '<span class="un">Unassigned</span>' : esc(a);
 let lateLabel = {}; // chats that were answered after the limit keep this label
-const statePill = c => !c.waiting && lateLabel[c.id] ? `<span class="pill ${lateLabel[c.id][0]}">${lateLabel[c.id][1]}</span>` : c.late ? `<span class="pill late">Late: ${dur(c.wait)}</span>` : c.waiting ? `<span class="pill wait">Waiting ${dur(c.wait)}</span>` : c.status === 'Resolved' ? '<span class="pill ok">Resolved</span>' : '<span class="pill">Replied</span>';
+const bucketOf = m => BUCKETS.findIndex(b => m >= b[0] && m < b[1]);
+const statePill = c => {
+  if (c.pill && !c.open) return `<span class="pill ${c.pill[0]}">${c.pill[1]}</span>`;
+  if (c.waiting) { const b = bucketOf(c.wait); return `<span class="pill s${b}">${BUCKETS[b][3]}: ${dur(c.wait)}</span>`; }
+  if (lateLabel[c.id]) return `<span class="pill ${lateLabel[c.id][0]}">${lateLabel[c.id][1]}</span>`;
+  return c.status === 'Resolved' ? '<span class="pill ok">Resolved</span>' : '<span class="pill">Replied</span>';
+};
+const mask = p => p ? p.slice(0, 4) + ' ••• ' + p.slice(-3) : '';
+const p90 = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.ceil(s.length * .9) - 1]; };
+const pct = (n, d) => d ? Math.round(n / d * 100) + '%' : '–';
+const longest = a => a.length ? Math.max(...a.map(c => c.wait)) : 0;
+const uniq = a => [...new Set(a)].sort();
+const go = o => Object.entries(o).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ');
+const btnKpi = (label, val, note, target, hot) => `<button class="kpi" data-go ${go(target)}><span>${label}</span><b${hot ? ' class="hot"' : ''}>${val}</b><small>${note}</small></button>`;
+const table = (heads, rows, none) => rows.length ? `<thead><tr>${heads.map((x, i) => `<th${i ? ' class="n"' : ''}>${x}</th>`).join('')}</tr></thead><tbody>` + rows.map(r => `<tr>${r.map((v, i) => `<td class="${i ? 'n' : 'who'}"${i ? ` data-l="${heads[i]}"` : ''}>${v}</td>`).join('')}</tr>`).join('') + '</tbody>' : `<tbody><tr><td class="empty">${none}</td></tr></tbody>`;
+const nameBtn = (name, target) => `<button class="lnk" data-go ${go(target)}>${agentCell(name)}</button>`;
 
 function fillFilters() {
-  const set = (id, key, label, values) => {
-    if (f[key] && !values.includes(f[key])) values.push(f[key]);
-    $(id).innerHTML = `<option value="">${label}</option>` + [...new Set(values)].sort().map(v => `<option${v === f[key] ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  const s = S[tab], set = (id, key, label, values) => {
+    if (s[key] && !values.includes(s[key])) values.push(s[key]);
+    $(id).innerHTML = `<option value="">${label}</option>` + uniq(values).map(v => `<option${v === s[key] ? ' selected' : ''}>${esc(v)}</option>`).join('');
   };
   set('fAgent', 'agent', 'All agents', data.chats.map(c => c.agent));
-  set('fSource', 'source', 'All sources', data.chats.map(c => c.source));
-  set('fStatus', 'status', 'All statuses', data.chats.map(c => c.status).filter(Boolean));
+  set('fSource', 'source', 'All channels', data.chats.map(c => c.source));
+  $('fBucket').innerHTML = '<option value="">Any waiting time</option>' + BUCKETS.map((b, i) => `<option value="${i}"${s.bucket === String(i) ? ' selected' : ''}>${b[2]}</option>`).join('');
+  $('fBucket').hidden = tab !== 'live';
+  $('q').value = s.q;
+}
+
+// ---------- Late history ----------
+function lateHistory() {
+  const byId = Object.fromEntries(data.chats.map(c => [c.id, c]));
+  const rows = data.late.map(l => {
+    const c = byId[l.id];
+    const row = { id: l.id, missing: !c, customer: (c && c.customer) || l.customer || 'Name not saved', phone: (c && c.phone) || l.phone || '', last: (c && c.last) || l.last || '', at: l.since || l.at, lateAt: l.at, agent: l.agent, source: l.source, status: c ? c.status : '' };
+    row.open = !!c && c.late && l.status === 'waiting';
+    if (row.open) { row.waiting = true; row.wait = c.wait; }
+    row.pill = l.status === 'answered' ? ['al', 'Answered late'] : l.status === 'resolved without reply' ? ['late', 'Closed, no reply'] : l.status === 'deleted' ? ['', 'Deleted']
+      : !c ? ['wait', 'Check in Freshchat'] : c.status === 'Resolved' ? ['ok', 'Resolved'] : ['al', 'Answered late'];
+    return row;
+  });
+  lateLabel = Object.fromEntries(rows.filter(x => ['Answered late', 'Closed, no reply'].includes(x.pill[1]) && !x.open).map(x => [x.id, x.pill]));
+  const open = new Set(rows.filter(x => x.open).map(x => x.id));
+  data.chats.filter(c => c.late && !open.has(c.id)).forEach(c => rows.push({ ...c, at: c.since, lateAt: data.now, open: true }));
+  return rows.sort((x, y) => y.lateAt.localeCompare(x.lateAt));
 }
 
 // ---------- Render ----------
 function render() {
-  const [a, b] = range(), inRange = d => d.slice(0, 10) >= a && d.slice(0, 10) <= b;
-  const q = f.q.trim().toLowerCase(), H = data.limit + 'h';
-  const match = c => (!f.agent || c.agent === f.agent) && (!f.source || c.source === f.source) && (!f.status || c.status === f.status)
-    && (!q || (c.customer + ' ' + c.phone + ' ' + c.last).toLowerCase().includes(q));
-  const base = data.chats.filter(match), inPeriod = base.filter(c => inRange(c.at));
-  const ids = new Set(base.map(c => c.id));
-  const done = inPeriod.filter(c => c.status === 'Resolved'), replied = inPeriod.filter(c => !c.waiting && !['Resolved', 'Deleted'].includes(c.status));
-  const waiting = base.filter(c => c.waiting), late = base.filter(c => c.late);
-  // Every late chat: the saved history, plus any that just passed the limit
-  const byId = Object.fromEntries(data.chats.map(c => [c.id, c]));
-  const history = data.late.map(l => {
-    const c = byId[l.id];
-    const row = { id: l.id, missing: !c, customer: (c && c.customer) || l.customer || 'Name not saved', phone: (c && c.phone) || l.phone || '', last: (c && c.last) || l.last || '', at: l.since || l.at, lateAt: l.at, agent: l.agent, source: l.source, status: c ? c.status : '' };
-    row.pill = l.status === 'answered' ? ['al', 'Answered late'] : l.status === 'resolved without reply' ? ['late', 'Closed, no reply'] : l.status === 'deleted' ? ['', 'Deleted']
-      : !c ? ['wait', 'Check in Freshchat'] : c.late ? ['late', 'Still waiting: ' + dur(c.wait)] : c.status === 'Resolved' ? ['ok', 'Resolved'] : ['al', 'Answered late'];
-    row.open = !!c && c.late && l.status === 'waiting';
-    row.todo = row.open || (!c && l.status === 'waiting');
-    return row;
-  });
-  lateLabel = Object.fromEntries(history.filter(x => ['Answered late', 'Closed, no reply'].includes(x.pill[1])).map(x => [x.id, x.pill]));
-  const logged = new Set(history.filter(x => x.open).map(x => x.id));
-  data.chats.filter(c => c.late && !logged.has(c.id)).forEach(c => history.push({ ...c, at: c.since, lateAt: data.now, open: true, todo: true, pill: ['late', 'Still waiting: ' + dur(c.wait)] }));
-  const lateLog = history.filter(l => match(l) && (l.todo || inRange(l.lateAt))).sort((x, y) => y.open - x.open || y.lateAt.localeCompare(x.lateAt));
-  // Reply times belong to the agent who replied
-  const replies = data.chats.filter(c => (!f.source || c.source === f.source) && (!f.status || c.status === f.status) && (!q || ids.has(c.id)))
-    .flatMap(c => c.replies).filter(r => inRange(r[0]) && (!f.agent || r[1] === f.agent));
-  const lateFree = late.filter(c => c.agent === 'Unassigned').length, med = median(replies.map(r => r[2]));
-
   $('updated').textContent = 'Updated ' + when(data.now);
-  const on = [f.agent, f.source, f.status, f.period === 'custom'].filter(Boolean).length;
-  $('fBtn').textContent = on ? `Filters (${on})` : 'Filters';
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === tab));
+  $('live').hidden = tab !== 'live'; $('perf').hidden = tab !== 'perf';
+  const history = lateHistory();
+  tab === 'live' ? renderLive() : renderPerf(history);
+}
+
+function renderLive() {
+  const s = S.live, open = data.chats.filter(c => !['Resolved', 'Deleted'].includes(c.status)), waiting = open.filter(c => c.waiting);
+  const un = waiting.filter(c => c.agent === 'Unassigned'), over = waiting.filter(c => c.wait >= TARGET), crit = waiting.filter(c => c.late);
+  const unOver = un.filter(c => c.wait >= TARGET).length;
+  $('lKpis').innerHTML = btnKpi('Waiting for agent', waiting.length, waiting.length ? 'longest ' + dur(longest(waiting)) : 'Nobody is waiting', { view: 'waiting' })
+    + btnKpi('Unassigned', un.length, un.length ? `${unOver} overdue, longest ${dur(longest(un))}` : 'Every waiting chat has an agent', { view: 'unassigned' }, unOver)
+    + btnKpi(`Overdue, ${TARGET}+ min`, over.length, `${over.filter(c => c.agent !== 'Unassigned').length} assigned, ${unOver} unassigned`, { view: 'overdue' }, over.length)
+    + btnKpi(`Critical, ${data.limit}+ hours`, crit.length, crit.length ? 'longest ' + dur(longest(crit)) : 'Nobody is waiting that long', { view: 'critical' }, crit.length);
+
+  const n = BUCKETS.map((b, i) => waiting.filter(c => bucketOf(c.wait) === i).length), max = Math.max(1, ...n);
+  $('lBuckets').innerHTML = BUCKETS.map((b, i) => `<button class="bar" data-go ${go({ view: 'waiting', bucket: i })}><div><span>${b[2]}</span><b>${n[i]}</b></div><i style="--w:${n[i] / max * 100}%"></i></button>`).join('');
+
+  const agents = uniq(open.map(c => c.agent)).map(a => { const all = open.filter(c => c.agent === a), w = all.filter(c => c.waiting); return { a, all, w, o: w.filter(c => c.wait >= TARGET) }; }).sort((x, y) => y.o.length - x.o.length || y.w.length - x.w.length);
+  $('lAgents').innerHTML = table(['Agent', 'Open chats', 'Awaiting reply', 'Overdue', 'Longest wait'], agents.map(x => [nameBtn(x.a, { view: 'open', agent: x.a }), x.all.length, x.w.length, x.o.length ? `<span class="pill s3">${x.o.length}</span>` : 0, x.w.length ? dur(longest(x.w)) : '–']), 'No open chats.');
+  $('lChannels').innerHTML = table(['Channel', 'Waiting', 'Overdue'], uniq(open.map(c => c.source)).map(x => { const w = waiting.filter(c => c.source === x), o = w.filter(c => c.wait >= TARGET).length; return [nameBtn(x, { view: 'waiting', source: x }), w.length, o ? `<span class="pill s3">${o}</span>` : 0]; }), 'No open chats.');
+
+  const views = { waiting: ['Waiting', waiting], unassigned: ['Unassigned', un], overdue: ['Overdue', over], critical: ['Critical', crit], open: ['All open', open] };
+  list(views, views[s.view][1].filter(c => s.bucket === '' || (c.waiting && bucketOf(c.wait) === +s.bucket)).sort((x, y) => y.waiting - x.waiting || y.wait - x.wait || x.at.localeCompare(y.at)), 'longest wait first', 'Nobody is waiting here. All caught up.');
+}
+
+function stats(a, b, history, s) {
+  const inR = d => d >= a && d <= b, ok = c => (!s.source || c.source === s.source);
+  const pool = data.chats.filter(c => ok(c) && c.status !== 'Deleted');
+  const chats = pool.filter(c => (!s.agent || c.agent === s.agent) && (c.days || [c.at.slice(0, 10)]).some(inR));
+  const replies = pool.flatMap(c => c.replies.map(r => ({ day: r[0], agent: r[1], wait: r[2], first: r[3], elapsed: r[4] ?? r[2], source: c.source }))).filter(r => inR(r.day) && (!s.agent || r.agent === s.agent));
+  const seen = new Set(), late = history.filter(l => ok(l) && (!s.agent || l.agent === s.agent) && inR(l.lateAt.slice(0, 10)) && !seen.has(l.id) && seen.add(l.id));
+  return { chats, replies, late, done: chats.filter(c => c.status === 'Resolved'), first: replies.filter(r => r.first), next: replies.filter(r => !r.first) };
+}
+function renderPerf(history) {
+  const s = S.perf, [a0, b] = range(), today = data.now.slice(0, 10), a = a0 < TRACKING_START ? TRACKING_START : a0, end = b > today ? today : b;
   document.querySelectorAll('#period button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === f.period));
-  document.querySelectorAll('#view button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === f.view));
+  const now = stats(a, end, history, s);
+  const days = Math.round((Date.parse(end) - Date.parse(a0 === '0000' ? a : a0)) / 864e5) + 1, pb = shift(a0 === '0000' ? a : a0, -1), pa = shift(pb, 1 - days);
+  const prev = f.period !== 'all' && pa >= TRACKING_START ? stats(pa, pb, history, s) : null;
+  $('pNote').textContent = `Tracking started ${dayName(TRACKING_START)}. ` + (prev ? `Compared with ${dayName(pa)}${pa === pb ? '' : ' to ' + dayName(pb)}.` : 'Comparisons appear once there is an earlier period.');
+  const delta = (x, y, unit = '') => prev && x !== null && y !== null ? `<small class="d">${x === y ? 'same as before' : (x > y ? '+' : '−') + (unit === 'm' ? dur(Math.abs(x - y)) : Math.abs(x - y) + unit) + ' vs before'}</small>` : '';
+  const waitKpi = (label, key) => { const w = now[key].map(r => r.wait), m = median(w); return `<div class="kpi"><span>${label}</span><b>${m === null ? '–' : dur(m)}</b><small>${w.length ? `median of ${w.length}. P90 ${dur(p90(w))}. Including closed hours: ${dur(median(now[key].map(r => r.elapsed)))}` : 'No replies in this period'}</small>${prev ? delta(m, median(prev[key].map(r => r.wait)), 'm') : ''}</div>`; };
+  const inT = a => a.filter(r => r.wait <= TARGET).length, rate = x => x.length ? Math.round(inT(x) / x.length * 100) : null;
+  const kp = (label, key, note, view) => btnKpi(label, now[key].length, note, { view }).replace('</button>', (prev ? delta(now[key].length, prev[key].length) : '') + '</button>');
+  const todo = now.late.filter(l => l.open || (l.missing && l.pill[1] === 'Check in Freshchat')).length;
+  $('pKpis').innerHTML = kp('Incoming chats', 'chats', 'customers who wrote in this period', 'all') + kp('Resolved', 'done', pct(now.done.length, now.chats.length) + ' of incoming chats', 'done')
+    + kp(`Went past ${data.limit} hours`, 'late', `${todo} not answered yet, ${now.late.length - todo} answered or closed`, 'late')
+    + waitKpi('First customer wait', 'first') + waitKpi('Follow-up reply wait', 'next')
+    + `<div class="kpi"><span>Replied within ${TARGET} min</span><b>${pct(inT(now.replies), now.replies.length)}</b><small>${inT(now.replies)} of ${now.replies.length} replies. First replies: ${pct(inT(now.first), now.first.length)}</small>${prev ? delta(rate(now.replies), rate(prev.replies), ' points') : ''}</div>`;
 
-  const k = (label, val, note, hot) => `<div class="kpi"><span>${label}</span><b${hot ? ' class="hot"' : ''}>${val}</b><small>${note}</small></div>`;
-  $('kpis').innerHTML =
-    k(`Past ${H} right now`, late.length, late.length ? `${late.length - lateFree} assigned, ${lateFree} unassigned` : 'Nobody is waiting that long', late.length)
-    + k('Waiting right now', waiting.length, `${waiting.filter(c => c.agent === 'Unassigned').length} unassigned`)
-    + k('Chats in period', inPeriod.length, `${done.length} completed, ${replied.length} replied`)
-    + `<button class="kpi open" id="lateAll" aria-pressed="${f.view === 'lateall'}"><span>Late in total</span><b>${lateLog.length}</b><small>${lateLog.filter(l => l.todo).length} still waiting, ${lateLog.filter(l => !l.todo).length} closed or answered</small><em>View chats</em></button>`
-    + k('Typical reply time', med === null ? '–' : dur(med), med === null ? 'No replies in period' : `median of ${plural(replies.length, 'reply').replace('replys', 'replies')}`);
+  // Trend: each day's median comes from that day's replies, never an average of medians
+  let d0 = a, note = '';
+  if (a === end) { d0 = shift(end, -6); if (d0 < TRACKING_START) d0 = TRACKING_START; note = 'last 7 days'; }
+  const list7 = []; for (let d = d0; d <= end && list7.length < 366; d = shift(d, 1)) list7.push(d);
+  const st = stats(d0, end, history, s), pts = list7.map(d => { const w = st.replies.filter(r => r.day === d).map(r => r.wait); return { d, n: w.length, m: median(w) }; });
+  $('tNote').textContent = [note, 'working hours only'].filter(Boolean).join(', ');
+  if (pts.length < 2) $('trend').innerHTML = '<div class="empty">The trend starts tomorrow, once there are two days to compare.</div>';
+  else {
+    const max = Math.max(TARGET * 1.3, ...pts.map(p => p.m || 0)), step = Math.ceil(pts.length / 8);
+    $('trend').innerHTML = `<div class="plot" role="img" aria-label="Median reply wait per day against a ${TARGET} minute target">${pts.map(p => `<i class="${p.m === null ? 'none' : ''}" style="height:${(p.m || 0) / max * 100}%" title="${dayName(p.d)}: ${p.m === null ? 'no replies' : dur(p.m) + ', ' + plural(p.n, 'chat reply').replace('replys', 'replies')}"></i>`).join('')}<hr style="bottom:${TARGET / max * 100}%"><em style="bottom:calc(${TARGET / max * 100}% - 18px)">Target ${TARGET}m</em></div><div class="xs">${pts.map((p, i) => `<span>${i % step ? '' : dayName(p.d)}</span>`).join('')}</div>`;
+  }
 
-  // Agents
-  const rows = {}, get = n => rows[n] ||= { n, chats: 0, wait: 0, log: 0, done: 0, r: [] };
-  inPeriod.forEach(c => get(c.agent).chats++);
-  done.forEach(c => get(c.agent).done++);
-  waiting.forEach(c => { get(c.agent).wait++; });
-  lateLog.forEach(l => get(l.agent).log++);
-  replies.forEach(r => get(r[1]).r.push(r[2]));
-  const list = Object.values(rows).sort((x, y) => y.wait - x.wait || y.chats - x.chats);
-  $('agents').innerHTML = list.length ? `<thead><tr><th>Agent</th><th class="n">Chats</th><th class="n">Completed</th><th class="n">Waiting now</th><th class="n">Late in total</th><th class="n">Typical reply</th></tr></thead><tbody>`
-    + list.map(r => `<tr><td class="who">${agentCell(r.n)}</td><td class="n" data-l="Chats">${r.chats}</td><td class="n" data-l="Completed">${r.done}</td><td class="n" data-l="Waiting">${r.wait}</td><td class="n" data-l="Late in total">${r.log}</td><td class="n" data-l="Reply">${r.r.length ? dur(median(r.r)) : '–'}</td></tr>`).join('') + '</tbody>'
-    : '<tbody><tr><td class="empty">No chats match these filters.</td></tr></tbody>';
+  const heads = k => [k, 'Chats', 'Resolved', 'Replies', 'First wait', 'Follow-up wait', `Within ${TARGET} min`, `Past ${data.limit}h`];
+  const rows = (names, key) => names.map(n => { const m = x => x[key] === n, w = x => { const v = median(now[x].filter(m).map(r => r.wait)); return v === null ? '–' : dur(v); }, rp = now.replies.filter(m); return { v: now.chats.filter(m).length, r: [nameBtn(n, { view: 'all', [key]: n }), now.chats.filter(m).length, now.done.filter(m).length, rp.length, w('first'), w('next'), pct(inT(rp), rp.length), now.late.filter(m).length] }; }).sort((x, y) => y.v - x.v).map(x => x.r);
+  const all = [...now.chats, ...now.replies, ...now.late];
+  $('pAgents').innerHTML = table(heads('Agent'), rows(uniq(all.map(x => x.agent)), 'agent'), 'No chats in this period.');
+  $('pChannels').innerHTML = table(heads('Channel'), rows(uniq(all.map(x => x.source)), 'source'), 'No chats in this period.');
 
-  // Sources
-  const src = {}; inPeriod.forEach(c => src[c.source] = (src[c.source] || 0) + 1);
-  const max = Math.max(1, ...Object.values(src));
-  $('sources').innerHTML = Object.entries(src).sort((x, y) => y[1] - x[1]).map(([n, v]) =>
-    `<div class="bar" title="${esc(n)}: ${plural(v, 'chat')}"><div><span>${esc(n)}</span><span><b>${v}</b> <span class="sub">${Math.round(v / inPeriod.length * 100)}%</span></span></div><i style="--w:${v / max * 100}%"></i></div>`).join('') || '<div class="empty">No chats in this period.</div>';
+  const views = { all: ['All', now.chats], replied: ['Replied', now.chats.filter(c => !c.waiting && c.status !== 'Resolved')], done: ['Resolved', now.done], late: [`Past ${data.limit}h`, now.late] };
+  list(views, [...views[s.view][1]].sort((x, y) => y.at.localeCompare(x.at)), 'newest first', 'No chats here in this period.');
+}
 
-  // Chats. Waiting and late chats show whatever the period, so none get missed
-  const chats = f.view === 'lateall' ? lateLog : f.view === 'late' ? lateLog.filter(l => l.todo) : f.view === 'waiting' ? [...waiting].sort((x, y) => y.wait - x.wait) : [...(f.view === 'done' ? done : f.view === 'replied' ? replied : inPeriod)].sort((x, y) => y.at.localeCompare(x.at));
-  $('count').textContent = f.view === 'lateall' ? chats.length + ' late in total, answered or not' : f.view === 'late' ? chats.length + ' past ' + H + ', still not answered' : f.view === 'waiting' ? chats.length + ', any date, longest wait first' : chats.length;
-  $('chats').innerHTML = chats.length ? '<thead><tr><th>Customer</th><th>Last customer message</th><th>Time</th><th>Agent</th><th>Status</th><th>Source</th><th>Reply</th></tr></thead><tbody>'
-    + chats.slice(0, shown).map(c => `<tr${c.missing ? '' : ` class="click" tabindex="0" data-id="${esc(c.id)}"`}><td><div class="who" dir="auto">${esc(c.customer) || 'No name'}</div><div class="sub">${esc(c.phone)}</div></td><td><div class="msg" dir="auto">${esc(c.last)}</div></td><td class="sub">${when(c.at)}</td><td>${agentCell(c.agent)}</td><td>${esc(c.status)}</td><td>${esc(c.source)}</td><td>${c.pill ? `<span class="pill ${c.pill[0]}">${c.pill[1]}</span>` : statePill(c)}</td></tr>`).join('') + '</tbody>'
-    : `<tbody><tr><td class="empty">${f.view === 'done' ? 'No completed chats in this period.' : f.view === 'waiting' ? 'Nobody is waiting. All caught up.' : f.view === 'late' ? 'Every late chat has been answered or closed.' : 'No chats match these filters.'}</td></tr></tbody>`;
-  $('more').hidden = chats.length <= shown;
+function list(views, rows, order, none) {
+  const s = S[tab], q = s.q.trim().toLowerCase(), digits = q.replace(/\D/g, '');
+  const out = rows.filter(c => (!s.agent || c.agent === s.agent) && (!s.source || c.source === s.source) && (!q || (c.customer + ' ' + c.last).toLowerCase().includes(q) || (digits.length > 2 && c.phone.replace(/\D/g, '').includes(digits))));
+  $('listName').textContent = tab === 'live' ? 'Live conversations' : 'Conversations';
+  $('count').textContent = `${out.length}, ${order}`;
+  $('view').innerHTML = Object.entries(views).map(([k, v]) => `<button data-v="${k}" aria-pressed="${k === s.view}">${v[0]}</button>`).join('');
+  const on = [s.agent, s.source, s.bucket].filter(x => x !== '').length;
+  $('fBtn').textContent = on ? `Filters (${on})` : 'Filters'; $('clear').hidden = !on && !s.q;
+  $('chats').innerHTML = out.length ? `<thead><tr><th>Customer</th><th>Latest request</th><th>${tab === 'live' ? 'Waiting since' : 'Time'}</th><th>Agent</th><th>Status</th><th>Channel</th><th>${tab === 'live' ? 'Waiting' : 'Reply'}</th></tr></thead><tbody>`
+    + out.slice(0, shown).map(c => `<tr${c.missing ? '' : ` class="click" tabindex="0" data-id="${esc(c.id)}"`}><td><div class="who" dir="auto">${esc(c.customer) || 'No name'}</div><div class="sub">${esc(mask(c.phone))}</div></td><td><div class="msg" dir="auto">${esc(c.last)}</div></td><td class="sub">${when(tab === 'live' && c.since || c.at)}</td><td>${agentCell(c.agent)}</td><td>${esc(c.status)}</td><td>${esc(c.source)}</td><td>${statePill(c)}</td></tr>`).join('') + '</tbody>'
+    : `<tbody><tr><td class="empty">${on || q ? 'No chats match these filters.' : none}</td></tr></tbody>`;
+  $('more').hidden = out.length <= shown;
 }
 
 // ---------- Conversation ----------
@@ -407,7 +514,9 @@ async function openChat(id) {
   const c = data.chats.find(x => x.id === id); if (!c) return;
   openId = id;
   $('dName').textContent = c.customer || 'No name';
-  $('dSub').textContent = [c.phone, c.source].filter(Boolean).join(', ');
+  $('dSub').textContent = [mask(c.phone), c.source].filter(Boolean).join(', ');
+  $('dActs').innerHTML = (FRESHCHAT_LINK ? `<a class="btn act" target="_blank" rel="noopener" href="${esc(FRESHCHAT_LINK.replace('{id}', encodeURIComponent(id)))}">Open in Freshchat</a>` : '') + (c.phone ? '<button class="btn act" id="showNum">Show number</button>' : '');
+  if ($('showNum')) $('showNum').onclick = e => { e.target.replaceWith(c.phone); };
   $('dTags').innerHTML = statePill(c) + `<span class="pill">${esc(c.agent)}</span>` + (c.status ? `<span class="pill">${esc(c.status)}</span>` : '');
   $('talk').innerHTML = '<div class="empty">Loading conversation…</div>';
   if (!$('dlg').open) $('dlg').showModal();
@@ -437,12 +546,22 @@ $('refresh').onclick = load;
 $('fBtn').onclick = () => $('fBtn').setAttribute('aria-expanded', $('extra').classList.toggle('open'));
 $('themeBtn').onclick = () => { const v = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('at-theme', v); } catch (e) {} theme(v); };
 $('out').onclick = () => signOut('');
-$('period').onclick = e => { if (!e.target.dataset.v) return; f.period = e.target.dataset.v; f.from = f.to = $('from').value = $('to').value = ''; shown = 50; render(); };
-for (const id of ['from', 'to']) $(id).onchange = () => { f.from = $('from').value; f.to = $('to').value; f.period = f.from || f.to ? 'custom' : 'today'; shown = 50; render(); };
-for (const [id, key] of [['fAgent', 'agent'], ['fSource', 'source'], ['fStatus', 'status']]) $(id).onchange = e => { f[key] = e.target.selectedIndex ? e.target.value : ''; shown = 50; render(); };
-$('q').oninput = e => { f.q = e.target.value; shown = 50; render(); };
-$('kpis').onclick = e => { if (!e.target.closest('#lateAll')) return; f.view = f.view === 'lateall' ? 'all' : 'lateall'; shown = 50; render(); if (f.view === 'lateall') $('chats').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-$('view').onclick = e => { if (!e.target.dataset.v) return; f.view = e.target.dataset.v; shown = 50; render(); };
+const redraw = () => { shown = 50; fillFilters(); render(); };
+$('tabs').onclick = e => { if (!e.target.dataset.v) return; tab = e.target.dataset.v; redraw(); };
+$('period').onclick = e => { if (!e.target.dataset.v) return; f.period = e.target.dataset.v; f.from = f.to = $('from').value = $('to').value = ''; redraw(); };
+for (const id of ['from', 'to']) $(id).onchange = () => { f.from = $('from').value; f.to = $('to').value; f.period = f.from || f.to ? 'custom' : 'today'; redraw(); };
+for (const [id, key] of [['fAgent', 'agent'], ['fSource', 'source'], ['fBucket', 'bucket']]) $(id).onchange = e => { S[tab][key] = e.target.selectedIndex ? e.target.value : ''; redraw(); };
+$('q').oninput = e => { S[tab].q = e.target.value; shown = 50; render(); };
+$('clear').onclick = () => { S[tab] = { ...blank[tab], view: S[tab].view }; redraw(); };
+$('view').onclick = e => { if (!e.target.dataset.v) return; S[tab].view = e.target.dataset.v; redraw(); };
+// Any number or name opens the matching chats
+document.querySelector('main').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const { view, agent = '', source = '', bucket = '' } = b.dataset;
+  // In Performance the agent and channel filters also drive the numbers, so keep them when a count is clicked
+  S[tab] = tab === 'perf' && !agent && !source ? { ...S.perf, view, q: '' } : { ...blank[tab], view, agent, source, bucket };
+  redraw(); $('listCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 $('more').onclick = () => { shown += 50; render(); };
 $('chats').onclick = e => { const r = e.target.closest('tr[data-id]'); if (r) openChat(r.dataset.id); };
 $('chats').onkeydown = e => { const r = e.target.closest('tr[data-id]'); if (r && e.key === 'Enter') openChat(r.dataset.id); };

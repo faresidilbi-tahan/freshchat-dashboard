@@ -119,7 +119,7 @@ tr.click:hover{background:var(--hover)}
 .bar div{display:flex;justify-content:space-between;margin-bottom:5px}
 .bar i{display:block;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
 .bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--purple);border-radius:0 4px 4px 0}
-#listCard{scroll-margin-top:80px}
+#listCard,#qCard{scroll-margin-top:80px}
 .listhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px 10px}
 .listhead h2{padding:0;margin-right:auto}
 .empty{padding:34px 20px;text-align:center;color:var(--muted)}
@@ -129,6 +129,7 @@ tr.click:hover{background:var(--hover)}
 /* Live and Performance */
 .panel{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .tabs{justify-self:start}
+.tabs span{pointer-events:none}
 .tabs button{height:36px;padding:0 20px;font-size:15px}
 .kpis.four{grid-template-columns:repeat(4,1fr)}
 .kpis.six{grid-template-columns:repeat(3,1fr)}
@@ -157,6 +158,19 @@ button.kpi:first-child{border-left:0}
 .xs{display:flex;gap:2px;color:var(--muted);font-size:12px;margin-top:5px}
 .xs span{flex:1;text-align:center;white-space:nowrap}
 
+/* Quality and demand */
+.flag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:14px 20px;border-top:1px solid var(--line2)}
+.flag p{margin:0;overflow-wrap:anywhere}
+.flag blockquote{margin:0;color:var(--text2);overflow-wrap:anywhere}
+.flag .acts{grid-row:1/4;grid-column:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.foot{padding:12px 20px 16px;margin:0}
+.ask{display:grid;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--muted)}
+.dot.on{background:var(--green)}
+.kpis.eight{grid-template-columns:repeat(4,1fr)}
+.kpis.eight .kpi:nth-child(4n+1){border-left:0}
+.kpis.eight .kpi:nth-child(n+5){border-top:1px solid var(--line)}
+
 /* Conversation */
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--solid);color:var(--text);box-shadow:-20px 0 60px rgba(20,10,60,.25)}
 dialog::backdrop{background:rgba(10,8,30,.38)}
@@ -178,7 +192,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .b.auto{align-self:flex-end;}
 .b.auto p{background:var(--lav);border-radius:14px 4px 14px 14px}
 
-@media (max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}.kpis.four,.kpis.six{grid-template-columns:1fr 1fr}.kpis.four .kpi:first-child,.kpis.six .kpi:first-child{grid-column:auto}.kpis .kpi:nth-child(2){border-top:0}.kpis{grid-template-columns:1fr 1fr}.kpi,button.kpi{border-width:1px 0 0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0;grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}.kpis.four,.kpis.six,.kpis.eight{grid-template-columns:1fr 1fr}.kpis.four .kpi:first-child,.kpis.six .kpi:first-child{grid-column:auto}.kpis .kpi:nth-child(2){border-top:0}.kpis{grid-template-columns:1fr 1fr}.kpi,button.kpi{border-width:1px 0 0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0;grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){
   input,select{font-size:16px} /* stops iPhone zooming in on tap */
   .btn,select,input{height:44px}
@@ -203,8 +217,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
   .tabs{width:100%}
   .tabs button{height:42px}
   .inlist{padding:0 16px 12px}
-  .kpis.six .kpi:nth-child(n){border-left:0;border-top:1px solid var(--line)}
-  .kpis.six .kpi:nth-child(-n+2){border-top:0}
+  .kpis.eight .kpi:nth-child(n){border-left:0;border-top:1px solid var(--line)}
+  .kpis.eight .kpi:nth-child(-n+2){border-top:0}
+  .tabs button{padding:0 6px;font-size:14px}
+  .tabs span{display:none}
+  .flag{grid-template-columns:minmax(0,1fr);padding:14px 16px}
+  .flag .acts{grid-row:auto;grid-column:1;justify-content:flex-start}
+  .foot{padding:12px 16px 16px}
+  .inlist select{flex:1 1 40%;min-width:0}
   .seg button{height:38px;flex:1;padding:0 8px}
 
   .kpi{padding:13px 16px}
@@ -270,7 +290,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
   </header>
   <main>
     <div class="card notice" id="notice" role="alert" hidden></div>
-    <nav class="seg tabs" id="tabs" aria-label="Dashboard section"><button data-v="live">Live</button><button data-v="perf">Performance</button></nav>
+    <nav class="seg tabs" id="tabs" aria-label="Dashboard section"><button data-v="live">Live</button><button data-v="perf">Performance</button><button data-v="ai" id="aiTab">Quality<span> &amp; Unmet Demand</span></button></nav>
 
     <div id="live" class="panel">
       <section class="card kpis four" id="lKpis"></section>
@@ -281,16 +301,30 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
       </div>
     </div>
 
-    <div id="perf" class="panel" hidden>
+    <div id="when" hidden>
       <div class="filters">
         <div class="seg" id="period" role="group" aria-label="Period"><button data-v="today">Today</button><button data-v="7">7 days</button><button data-v="30">30 days</button><button data-v="all">All</button></div>
         <div class="dates"><input type="date" id="from" aria-label="From date"> to <input type="date" id="to" aria-label="To date"></div>
         <span class="sub wrap" id="pNote"></span>
       </div>
-      <section class="card kpis six" id="pKpis"></section>
+    </div>
+    <div id="perf" class="panel" hidden>
+      <section class="card kpis eight" id="pKpis"></section>
       <section class="card"><h2>Median reply wait per day <small id="tNote"></small></h2><div class="trend" id="trend"></div></section>
       <section class="card"><h2>Agents</h2><div class="scroll"><table id="pAgents" class="stack mini"></table></div></section>
       <section class="card"><h2>Channels</h2><div class="scroll"><table id="pChannels" class="stack mini"></table></div></section>
+    </div>
+
+    <div id="ai" class="panel" hidden>
+      <section class="card kpis four" id="aKpis"></section>
+      <section class="card" id="qCard"><div class="listhead"><h2>Flagged conversations <small id="qCount"></small></h2><div class="seg" id="qView" role="group" aria-label="Show"><button data-v="open">To review</button><button data-v="confirmed">Confirmed</button><button data-v="dismissed">Dismissed</button></div></div>
+        <div class="filters inlist"><select id="qType" aria-label="Problem"></select><select id="qAgent" aria-label="Agent"></select><select id="qSource" aria-label="Channel"></select></div>
+        <div id="flags"></div></section>
+      <section class="card"><h2>Confirmed issues by agent <small>only flags a person confirmed</small></h2><div class="scroll"><table id="qAgents" class="stack mini"></table></div></section>
+      <section class="card" id="dCard"><div class="listhead"><h2>Unavailable products customers asked for <small id="dCount"></small></h2></div>
+        <div class="filters inlist"><input type="search" id="dQ" placeholder="Search product" aria-label="Search product"><select id="dBrand" aria-label="Brand"></select><select id="dReason" aria-label="Reason"></select><select id="dSource" aria-label="Channel"></select><select id="dAgent" aria-label="Agent"></select></div>
+        <div class="scroll"><table id="demand" class="stack mini"></table></div>
+        <p class="sub wrap foot">Unmet demand, not lost sales. It shows what agents said in the chat; stock was not checked.</p></section>
     </div>
 
     <section class="card" id="listCard">
@@ -319,7 +353,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 let pass = '', data = null, shown = 50, openId = '';
 const TRACKING_START = '2026-12-23'; // older messages exist only for some chats, so reports start here
 const TARGET = 30;                   // minutes: a reply later than this counts as overdue
-const FRESHCHAT_LINK = '';           // address of a chat in Freshchat, with {id} in place of the chat ID
+const FRESHCHAT_LINK = 'https://abedtahanhelp.freshworks.com/crm/messaging/a/342672367668746/inbox/2/0/conversation/{id}';
 const BUCKETS = [[0, 15, 'Under 15 min', 'On time'], [15, 30, '15\u201330 min', 'Reply due'], [30, 60, '30\u201360 min', 'Overdue'], [60, 240, '1\u20134 h', 'Overdue'], [240, Infinity, 'Over 4 h', 'Critical']];
 let tab = 'live';
 const blank = { live: { view: 'waiting', agent: '', source: '', bucket: '', q: '' }, perf: { view: 'all', agent: '', source: '', bucket: '', q: '' } };
@@ -390,6 +424,7 @@ const table = (heads, rows, none) => rows.length ? `<thead><tr>${heads.map((x, i
 const nameBtn = (name, target) => `<button class="lnk" data-go ${go(target)}>${agentCell(name)}</button>`;
 
 function fillFilters() {
+  if (tab === 'ai') return;
   const s = S[tab], set = (id, key, label, values) => {
     if (s[key] && !values.includes(s[key])) values.push(s[key]);
     $(id).innerHTML = `<option value="">${label}</option>` + uniq(values).map(v => `<option${v === s[key] ? ' selected' : ''}>${esc(v)}</option>`).join('');
@@ -423,9 +458,9 @@ function lateHistory() {
 function render() {
   $('updated').textContent = 'Updated ' + when(data.now);
   document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === tab));
-  $('live').hidden = tab !== 'live'; $('perf').hidden = tab !== 'perf';
+  $('live').hidden = tab !== 'live'; $('perf').hidden = tab !== 'perf'; $('ai').hidden = tab !== 'ai'; $('when').hidden = tab === 'live'; $('listCard').hidden = tab === 'ai';
   const history = lateHistory();
-  tab === 'live' ? renderLive() : renderPerf(history);
+  tab === 'live' ? renderLive() : tab === 'perf' ? renderPerf(history) : renderAi();
 }
 
 function renderLive() {
@@ -440,8 +475,10 @@ function renderLive() {
   const n = BUCKETS.map((b, i) => waiting.filter(c => bucketOf(c.wait) === i).length), max = Math.max(1, ...n);
   $('lBuckets').innerHTML = BUCKETS.map((b, i) => `<button class="bar" data-go ${go({ view: 'waiting', bucket: i })}><div><span>${b[2]}</span><b>${n[i]}</b></div><i style="--w:${n[i] / max * 100}%"></i></button>`).join('');
 
-  const agents = uniq(open.map(c => c.agent)).map(a => { const all = open.filter(c => c.agent === a), w = all.filter(c => c.waiting); return { a, all, w, o: w.filter(c => c.wait >= TARGET) }; }).sort((x, y) => y.o.length - x.o.length || y.w.length - x.w.length);
-  $('lAgents').innerHTML = table(['Agent', 'Open chats', 'Awaiting reply', 'Overdue', 'Longest wait'], agents.map(x => [nameBtn(x.a, { view: 'open', agent: x.a }), x.all.length, x.w.length, x.o.length ? `<span class="pill s3">${x.o.length}</span>` : 0, x.w.length ? dur(longest(x.w)) : '–']), 'No open chats.');
+  const online = Object.fromEntries(data.agents || []), hasOnline = (data.agents || []).length > 0;
+  const names = uniq([...open.map(c => c.agent), ...(data.agents || []).filter(x => x[1]).map(x => x[0])]);
+  const agents = names.map(a => { const all = open.filter(c => c.agent === a), w = all.filter(c => c.waiting); return { a, all, w, o: w.filter(c => c.wait >= TARGET) }; }).sort((x, y) => y.o.length - x.o.length || y.w.length - x.w.length);
+  $('lAgents').innerHTML = table(['Agent', ...(hasOnline ? ['Availability'] : []), 'Open chats', 'Awaiting reply', 'Overdue', 'Longest wait'], agents.map(x => [nameBtn(x.a, { view: 'open', agent: x.a }), ...(hasOnline ? [x.a in online ? `<span class="dot${online[x.a] ? ' on' : ''}"></span>${online[x.a] ? 'Online' : 'Away'}` : '–'] : []), x.all.length, x.w.length, x.o.length ? `<span class="pill s3">${x.o.length}</span>` : 0, x.w.length ? dur(longest(x.w)) : '–']), 'No open chats.');
   $('lChannels').innerHTML = table(['Channel', 'Waiting', 'Overdue'], uniq(open.map(c => c.source)).map(x => { const w = waiting.filter(c => c.source === x), o = w.filter(c => c.wait >= TARGET).length; return [nameBtn(x, { view: 'waiting', source: x }), w.length, o ? `<span class="pill s3">${o}</span>` : 0]; }), 'No open chats.');
 
   const views = { waiting: ['Waiting', waiting], unassigned: ['Unassigned', un], overdue: ['Overdue', over], critical: ['Critical', crit], open: ['All open', open] };
@@ -454,7 +491,8 @@ function stats(a, b, history, s) {
   const chats = pool.filter(c => (!s.agent || c.agent === s.agent) && (c.days || [c.at.slice(0, 10)]).some(inR));
   const replies = pool.flatMap(c => c.replies.map(r => ({ day: r[0], agent: r[1], wait: r[2], first: r[3], elapsed: r[4] ?? r[2], source: c.source }))).filter(r => inR(r.day) && (!s.agent || r.agent === s.agent));
   const seen = new Set(), late = history.filter(l => ok(l) && (!s.agent || l.agent === s.agent) && inR(l.lateAt.slice(0, 10)) && !seen.has(l.id) && seen.add(l.id));
-  return { chats, replies, late, done: chats.filter(c => c.status === 'Resolved'), first: replies.filter(r => r.first), next: replies.filter(r => !r.first) };
+  const assigns = (data.assigns || []).filter(x => inR(x[0]) && (!s.agent || x[1] === s.agent) && (!s.source || x[3] === s.source)).map(x => ({ agent: x[1], source: x[3], wait: x[2], elapsed: x[2] }));
+  return { assigns, chats, replies, late, done: chats.filter(c => c.status === 'Resolved'), first: replies.filter(r => r.first), next: replies.filter(r => !r.first) };
 }
 function renderPerf(history) {
   const s = S.perf, [a0, b] = range(), today = data.now.slice(0, 10), a = a0 < TRACKING_START ? TRACKING_START : a0, end = b > today ? today : b;
@@ -465,13 +503,15 @@ function renderPerf(history) {
   $('pNote').textContent = `Tracking started ${dayName(TRACKING_START)}. ` + (prev ? `Compared with ${dayName(pa)}${pa === pb ? '' : ' to ' + dayName(pb)}.` : 'Comparisons appear once there is an earlier period.');
   const delta = (x, y, unit = '') => prev && x !== null && y !== null ? `<small class="d">${x === y ? 'same as before' : (x > y ? '+' : '−') + (unit === 'm' ? dur(Math.abs(x - y)) : Math.abs(x - y) + unit) + ' vs before'}</small>` : '';
   const waitKpi = (label, key) => { const w = now[key].map(r => r.wait), m = median(w); return `<div class="kpi"><span>${label}</span><b>${m === null ? '–' : dur(m)}</b><small>${w.length ? `median of ${w.length}. P90 ${dur(p90(w))}. Including closed hours: ${dur(median(now[key].map(r => r.elapsed)))}` : 'No replies in this period'}</small>${prev ? delta(m, median(prev[key].map(r => r.wait)), 'm') : ''}</div>`; };
+  const assignKpi = () => { const w = now.assigns.map(x => x.wait), m = median(w); return `<div class="kpi"><span>Time to assign</span><b>${m === null ? '–' : dur(m)}</b><small>${w.length ? `median of ${w.length}. P90 ${dur(p90(w))}` : 'No assignments recorded in this period'}</small>${prev ? delta(m, median(prev.assigns.map(x => x.wait)), 'm') : ''}</div>`; };
+  const csatKpi = () => { const x = (data.csat || []).filter(v => v[0] >= a && v[0] <= end), n = x.reduce((t, v) => t + v[2], 0), filtered = s.agent || s.source; return `<div class="kpi"><span>Customer rating</span><b>${n ? (x.reduce((t, v) => t + v[1] * v[2], 0) / n).toFixed(1) + ' / 5' : '–'}</b><small>${n ? plural(n, 'rating') + (filtered ? ', whole team' : '') : 'No ratings in this period'}</small></div>`; };
   const inT = a => a.filter(r => r.wait <= TARGET).length, rate = x => x.length ? Math.round(inT(x) / x.length * 100) : null;
   const kp = (label, key, note, view) => btnKpi(label, now[key].length, note, { view }).replace('</button>', (prev ? delta(now[key].length, prev[key].length) : '') + '</button>');
   const todo = now.late.filter(l => l.open || (l.missing && l.pill[1] === 'Check in Freshchat')).length;
   $('pKpis').innerHTML = kp('Incoming chats', 'chats', 'customers who wrote in this period', 'all') + kp('Resolved', 'done', pct(now.done.length, now.chats.length) + ' of incoming chats', 'done')
     + kp(`Went past ${data.limit} hours`, 'late', `${todo} not answered yet, ${now.late.length - todo} answered or closed`, 'late')
-    + waitKpi('First customer wait', 'first') + waitKpi('Follow-up reply wait', 'next')
-    + `<div class="kpi"><span>Replied within ${TARGET} min</span><b>${pct(inT(now.replies), now.replies.length)}</b><small>${inT(now.replies)} of ${now.replies.length} replies. First replies: ${pct(inT(now.first), now.first.length)}</small>${prev ? delta(rate(now.replies), rate(prev.replies), ' points') : ''}</div>`;
+    + assignKpi() + waitKpi('First customer wait', 'first') + waitKpi('Follow-up reply wait', 'next')
+    + `<div class="kpi"><span>Replied within ${TARGET} min</span><b>${pct(inT(now.replies), now.replies.length)}</b><small>${inT(now.replies)} of ${now.replies.length} replies. First replies: ${pct(inT(now.first), now.first.length)}</small>${prev ? delta(rate(now.replies), rate(prev.replies), ' points') : ''}</div>` + csatKpi();
 
   // Trend: each day's median comes from that day's replies, never an average of medians
   let d0 = a, note = '';
@@ -485,14 +525,60 @@ function renderPerf(history) {
     $('trend').innerHTML = `<div class="plot" role="img" aria-label="Median reply wait per day against a ${TARGET} minute target">${pts.map(p => `<i class="${p.m === null ? 'none' : ''}" style="height:${(p.m || 0) / max * 100}%" title="${dayName(p.d)}: ${p.m === null ? 'no replies' : dur(p.m) + ', ' + plural(p.n, 'chat reply').replace('replys', 'replies')}"></i>`).join('')}<hr style="bottom:${TARGET / max * 100}%"><em style="bottom:calc(${TARGET / max * 100}% - 18px)">Target ${TARGET}m</em></div><div class="xs">${pts.map((p, i) => `<span>${i % step ? '' : dayName(p.d)}</span>`).join('')}</div>`;
   }
 
-  const heads = k => [k, 'Chats', 'Resolved', 'Replies', 'First wait', 'Follow-up wait', `Within ${TARGET} min`, `Past ${data.limit}h`];
-  const rows = (names, key) => names.map(n => { const m = x => x[key] === n, w = x => { const v = median(now[x].filter(m).map(r => r.wait)); return v === null ? '–' : dur(v); }, rp = now.replies.filter(m); return { v: now.chats.filter(m).length, r: [nameBtn(n, { view: 'all', [key]: n }), now.chats.filter(m).length, now.done.filter(m).length, rp.length, w('first'), w('next'), pct(inT(rp), rp.length), now.late.filter(m).length] }; }).sort((x, y) => y.v - x.v).map(x => x.r);
+  const heads = k => [k, 'Chats', 'Resolved', 'Replies', 'Time to assign', 'First wait', 'Follow-up wait', `Within ${TARGET} min`, `Past ${data.limit}h`];
+  const rows = (names, key) => names.map(n => { const m = x => x[key] === n, w = x => { const v = median(now[x].filter(m).map(r => r.wait)); return v === null ? '–' : dur(v); }, rp = now.replies.filter(m); return { v: now.chats.filter(m).length, r: [nameBtn(n, { view: 'all', [key]: n }), now.chats.filter(m).length, now.done.filter(m).length, rp.length, w('assigns'), w('first'), w('next'), pct(inT(rp), rp.length), now.late.filter(m).length] }; }).sort((x, y) => y.v - x.v).map(x => x.r);
   const all = [...now.chats, ...now.replies, ...now.late];
   $('pAgents').innerHTML = table(heads('Agent'), rows(uniq(all.map(x => x.agent)), 'agent'), 'No chats in this period.');
   $('pChannels').innerHTML = table(heads('Channel'), rows(uniq(all.map(x => x.source)), 'source'), 'No chats in this period.');
 
   const views = { all: ['All', now.chats], replied: ['Replied', now.chats.filter(c => !c.waiting && c.status !== 'Resolved')], done: ['Resolved', now.done], late: [`Past ${data.limit}h`, now.late] };
   list(views, [...views[s.view][1]].sort((x, y) => y.at.localeCompare(x.at)), 'newest first', 'No chats here in this period.');
+}
+
+const TYPES = { abandoned: 'Abandoned conversation', unfulfilled_commitment: 'Promise not kept', premature_closure: 'Closed too early', sales_quality: 'Sales quality' };
+const REASONS = { out_of_stock: 'Out of stock', not_carried: 'Not carried', variant_or_branch: 'Variant or branch', other: 'Other' };
+const LEVEL = { high: ['late', 'High'], medium: ['wait', 'Medium'], low: ['', 'Low'] };
+const A = { view: 'open', type: '', qa: '', qs: '', dq: '', brand: '', reason: '', ds: '', da: '' };
+const pkey = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+const options = (id, key, label, values, names) => { const v = uniq(values.filter(Boolean)); if (A[key] && !v.includes(A[key])) v.push(A[key]); $(id).innerHTML = `<option value="">${label}</option>` + v.map(x => `<option value="${esc(x)}"${A[key] === x ? ' selected' : ''}>${esc(names ? names[x] || x : x)}</option>`).join(''); };
+function demandRows() {
+  const [a, b] = range();
+  return (data.demand || []).filter(d => String(d.date).slice(0, 10) >= a && String(d.date).slice(0, 10) <= b && (!A.brand || d.brand === A.brand) && (!A.reason || d.reason === A.reason) && (!A.ds || d.channel === A.ds) && (!A.da || d.agent === A.da) && (!A.dq || pkey(d.product + d.brand + d.customer_words).includes(pkey(A.dq))));
+}
+function renderAi() {
+  const [a, b] = range(), inR = d => String(d).slice(0, 10) >= a && String(d).slice(0, 10) <= b;
+  document.querySelectorAll('#period button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === f.period));
+  $('pNote').textContent = 'AI reviews new and changed chats every evening. Check a flag before acting on it.';
+  const all = (data.quality || []).filter(q => inR(q.date)), stateOf = q => ['confirmed', 'dismissed'].includes(q.review) ? q.review : 'open';
+  const live = all.filter(q => stateOf(q) !== 'dismissed');
+  $('aKpis').innerHTML = Object.entries(TYPES).map(([k, n]) => { const x = live.filter(q => q.type === k); return `<button class="kpi" data-type="${k}"><span>${n}</span><b>${x.length}</b><small>${x.filter(q => q.priority === 'high').length} high priority, ${x.filter(q => stateOf(q) === 'confirmed').length} confirmed</small></button>`; }).join('');
+  options('qType', 'type', 'All problems', Object.keys(TYPES), TYPES); options('qAgent', 'qa', 'All agents', all.map(q => q.agent)); options('qSource', 'qs', 'All channels', all.map(q => q.channel));
+  document.querySelectorAll('#qView button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === A.view));
+  const rank = { high: 0, medium: 1, low: 2 }, flags = all.filter(q => stateOf(q) === A.view && (!A.type || q.type === A.type) && (!A.qa || q.agent === A.qa) && (!A.qs || q.channel === A.qs)).sort((x, y) => rank[x.priority] - rank[y.priority] || String(y.date).localeCompare(String(x.date)));
+  $('qCount').textContent = flags.length;
+  $('flags').innerHTML = flags.slice(0, 100).map(q => { const l = LEVEL[q.priority] || LEVEL.low; return `<div class="flag"><div class="tags"><span class="pill ${l[0]}">${l[1]}</span><b>${TYPES[q.type] || esc(q.type)}</b><span class="sub">${esc(q.agent)}, ${esc(q.channel)}, ${when(String(q.date))}</span></div><p>${esc(q.reason)}</p><blockquote dir="auto">“${esc(q.evidence)}”</blockquote><div class="acts">${q.known ? `<button class="btn" data-open="${esc(q.chat_id)}">Open chat</button>` : ''}${stateOf(q) === 'open' ? `<button class="btn" data-review="dismissed" data-id="${esc(q.quality_id)}">Dismiss</button><button class="btn main" data-review="confirmed" data-id="${esc(q.quality_id)}">Confirm</button>` : `<button class="btn" data-review="open" data-id="${esc(q.quality_id)}">Undo</button>`}</div></div>`; }).join('') || `<div class="empty">${(data.quality || []).length ? 'Nothing here in this period.' : 'No flags yet. The first AI review runs in the evening.'}</div>`;
+  const conf = all.filter(q => stateOf(q) === 'confirmed');
+  $('qAgents').innerHTML = table(['Agent', ...Object.values(TYPES), 'Total'], uniq(conf.map(q => q.agent)).map(n => { const x = conf.filter(q => q.agent === n); return [esc(n), ...Object.keys(TYPES).map(k => x.filter(q => q.type === k).length), x.length]; }).sort((x, y) => y[5] - x[5]), 'No confirmed issues in this period.');
+
+  const every = (data.demand || []).filter(d => inR(d.date)), rows = demandRows(), groups = {};
+  options('dBrand', 'brand', 'All brands', every.map(d => d.brand)); options('dReason', 'reason', 'All reasons', every.map(d => d.reason), REASONS); options('dSource', 'ds', 'All channels', every.map(d => d.channel)); options('dAgent', 'da', 'All agents', every.map(d => d.agent));
+  rows.forEach(d => (groups[pkey(d.product)] ||= []).push(d));
+  const ranked = Object.entries(groups).sort((x, y) => y[1].length - x[1].length);
+  $('dCount').textContent = plural(ranked.length, 'product');
+  $('demand').innerHTML = table(['Product', 'Chats', 'Customers', 'Why unavailable', 'High intent', 'Alternative offered'], ranked.slice(0, 100).map(([k, g]) => [`<button class="lnk" data-product="${esc(k)}" dir="auto">${esc(g[0].product)}</button>`, new Set(g.map(d => d.chat_id)).size, new Set(g.map(d => d.who)).size, Object.keys(REASONS).filter(x => g.some(d => d.reason === x)).map(x => `${REASONS[x]} ${g.filter(d => d.reason === x).length}`).join(', '), g.filter(d => d.intent === 'high').length, `${g.filter(d => d.alternative === 'yes').length} of ${g.length}`]), (data.demand || []).length ? 'No products match these filters.' : 'Nothing yet. The first AI review runs in the evening.');
+}
+function openProduct(key) {
+  const g = demandRows().filter(d => pkey(d.product) === key).sort((x, y) => String(y.date).localeCompare(String(x.date))); if (!g.length) return;
+  openId = ''; $('dName').textContent = g[0].product; $('dSub').textContent = plural(g.length, 'chat'); $('dActs').innerHTML = $('dTags').innerHTML = '';
+  $('talk').innerHTML = g.map(d => `<div class="ask"><div class="sub wrap">${when(String(d.date))}, ${esc(d.channel)}, ${esc(d.agent)}</div><div class="tags"><span class="pill">${REASONS[d.reason] || ''}</span><span class="pill${d.intent === 'high' ? ' ok' : ''}">Intent: ${esc(d.intent)}</span><span class="pill">Alternative: ${esc(d.alternative)}${d.alternative_name ? ', ' + esc(d.alternative_name) : ''}</span></div>${d.customer_words ? `<div dir="auto">Customer asked: ${esc(d.customer_words)}</div>` : ''}<div dir="auto">“${esc(d.evidence)}”</div>${d.known ? `<div><button class="btn" data-open="${esc(d.chat_id)}">Open chat</button></div>` : ''}</div>`).join('');
+  if (!$('dlg').open) $('dlg').showModal(); $('talk').scrollTop = 0;
+}
+async function review(btn) {
+  const q = data.quality.find(x => x.quality_id === btn.dataset.id); if (!q) return;
+  btn.disabled = true;
+  try { await call({ quality_id: q.quality_id, review: btn.dataset.review }); q.review = btn.dataset.review; $('notice').hidden = true; }
+  catch (e) { if (e.message === 'password') return signOut('Please sign in again.'); $('notice').textContent = 'That wasn\'t saved. ' + e.message; $('notice').hidden = false; scrollTo(0, 0); }
+  render();
 }
 
 function list(views, rows, order, none) {
@@ -515,7 +601,7 @@ async function openChat(id) {
   openId = id;
   $('dName').textContent = c.customer || 'No name';
   $('dSub').textContent = [mask(c.phone), c.source].filter(Boolean).join(', ');
-  $('dActs').innerHTML = (FRESHCHAT_LINK ? `<a class="btn act" target="_blank" rel="noopener" href="${esc(FRESHCHAT_LINK.replace('{id}', encodeURIComponent(id)))}">Open in Freshchat</a>` : '') + (c.phone ? '<button class="btn act" id="showNum">Show number</button>' : '');
+  $('dActs').innerHTML = (FRESHCHAT_LINK && c.number ? `<a class="btn act" target="_blank" rel="noopener" href="${esc(FRESHCHAT_LINK.replace('{id}', encodeURIComponent(c.number)))}">Open in Freshchat</a>` : '') + (c.phone ? '<button class="btn act" id="showNum">Show number</button>' : '');
   if ($('showNum')) $('showNum').onclick = e => { e.target.replaceWith(c.phone); };
   $('dTags').innerHTML = statePill(c) + `<span class="pill">${esc(c.agent)}</span>` + (c.status ? `<span class="pill">${esc(c.status)}</span>` : '');
   $('talk').innerHTML = '<div class="empty">Loading conversation…</div>';
@@ -554,6 +640,14 @@ for (const [id, key] of [['fAgent', 'agent'], ['fSource', 'source'], ['fBucket',
 $('q').oninput = e => { S[tab].q = e.target.value; shown = 50; render(); };
 $('clear').onclick = () => { S[tab] = { ...blank[tab], view: S[tab].view }; redraw(); };
 $('view').onclick = e => { if (!e.target.dataset.v) return; S[tab].view = e.target.dataset.v; redraw(); };
+for (const [id, key] of [['qType', 'type'], ['qAgent', 'qa'], ['qSource', 'qs'], ['dBrand', 'brand'], ['dReason', 'reason'], ['dSource', 'ds'], ['dAgent', 'da']]) $(id).onchange = e => { A[key] = e.target.value; render(); };
+$('dQ').oninput = e => { A.dq = e.target.value; render(); };
+$('qView').onclick = e => { if (e.target.dataset.v) { A.view = e.target.dataset.v; render(); } };
+$('aKpis').onclick = e => { const b = e.target.closest('[data-type]'); if (!b) return; A.type = b.dataset.type; A.view = 'open'; A.qa = A.qs = ''; render(); $('qCard').scrollIntoView({ behavior: 'smooth' }); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open],[data-review],[data-product]'); if (!b) return;
+  if (b.dataset.open) openChat(b.dataset.open); else if (b.dataset.review) review(b); else openProduct(b.dataset.product);
+});
 // Any number or name opens the matching chats
 document.querySelector('main').addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;

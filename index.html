@@ -131,6 +131,8 @@ tr.click:hover{background:var(--hover)}
 .tabs{justify-self:start}
 .tabs span{pointer-events:none}
 #hours{margin:-6px 0 0}
+.note{margin:0;padding:12px 18px;border-radius:12px;background:var(--amber-bg);color:var(--text2)}
+.note b{color:var(--amber)}
 .tabs button{height:36px;padding:0 20px;font-size:15px}
 .kpis.four{grid-template-columns:repeat(4,1fr)}
 .kpis.six{grid-template-columns:repeat(3,1fr)}
@@ -296,6 +298,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 
     <div id="live" class="panel">
       <section class="card kpis four" id="lKpis"></section>
+      <p class="note"><b>Note:</b> some waiting chats may already be finished but not marked as Resolved in Freshchat. They count as waiting until an agent resolves them.</p>
       <div class="three">
         <section class="card"><h2>Waiting time</h2><div class="bars" id="lBuckets"></div></section>
         <section class="card"><h2>Agent workload</h2><div class="scroll"><table id="lAgents" class="stack mini"></table></div></section>

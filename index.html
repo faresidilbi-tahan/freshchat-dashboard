@@ -130,6 +130,7 @@ tr.click:hover{background:var(--hover)}
 .panel{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .tabs{justify-self:start}
 .tabs span{pointer-events:none}
+#hours{margin:-6px 0 0}
 .tabs button{height:36px;padding:0 20px;font-size:15px}
 .kpis.four{grid-template-columns:repeat(4,1fr)}
 .kpis.six{grid-template-columns:repeat(3,1fr)}
@@ -291,6 +292,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
   <main>
     <div class="card notice" id="notice" role="alert" hidden></div>
     <nav class="seg tabs" id="tabs" aria-label="Dashboard section"><button data-v="live">Live</button><button data-v="perf">Performance</button><button data-v="ai" id="aiTab">Quality<span> &amp; Unmet Demand</span></button></nav>
+    <p class="sub wrap" id="hours">Waiting times count team hours: Monday to Friday, 9:00 to 19:00. Shifts are not fixed and can change. Saturday and Sunday are not counted.</p>
 
     <div id="live" class="panel">
       <section class="card kpis four" id="lKpis"></section>
@@ -458,7 +460,7 @@ function lateHistory() {
 function render() {
   $('updated').textContent = 'Updated ' + when(data.now);
   document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === tab));
-  $('live').hidden = tab !== 'live'; $('perf').hidden = tab !== 'perf'; $('ai').hidden = tab !== 'ai'; $('when').hidden = tab === 'live'; $('listCard').hidden = tab === 'ai';
+  $('live').hidden = tab !== 'live'; $('perf').hidden = tab !== 'perf'; $('ai').hidden = tab !== 'ai'; $('when').hidden = tab === 'live'; $('listCard').hidden = $('hours').hidden = tab === 'ai';
   const history = lateHistory();
   tab === 'live' ? renderLive() : tab === 'perf' ? renderPerf(history) : renderAi();
 }
@@ -502,7 +504,7 @@ function renderPerf(history) {
   const prev = f.period !== 'all' && pa >= TRACKING_START ? stats(pa, pb, history, s) : null;
   $('pNote').textContent = `Tracking started ${dayName(TRACKING_START)}. ` + (prev ? `Compared with ${dayName(pa)}${pa === pb ? '' : ' to ' + dayName(pb)}.` : 'Comparisons appear once there is an earlier period.');
   const delta = (x, y, unit = '') => prev && x !== null && y !== null ? `<small class="d">${x === y ? 'same as before' : (x > y ? '+' : '−') + (unit === 'm' ? dur(Math.abs(x - y)) : Math.abs(x - y) + unit) + ' vs before'}</small>` : '';
-  const waitKpi = (label, key) => { const w = now[key].map(r => r.wait), m = median(w); return `<div class="kpi"><span>${label}</span><b>${m === null ? '–' : dur(m)}</b><small>${w.length ? `median of ${w.length}. P90 ${dur(p90(w))}. Including closed hours: ${dur(median(now[key].map(r => r.elapsed)))}` : 'No replies in this period'}</small>${prev ? delta(m, median(prev[key].map(r => r.wait)), 'm') : ''}</div>`; };
+  const waitKpi = (label, key) => { const w = now[key].map(r => r.wait), m = median(w); return `<div class="kpi"><span>${label}</span><b>${m === null ? '–' : dur(m)}</b><small>${w.length ? `median of ${w.length}. P90 ${dur(p90(w))}. Counting nights and weekends: ${dur(median(now[key].map(r => r.elapsed)))}` : 'No replies in this period'}</small>${prev ? delta(m, median(prev[key].map(r => r.wait)), 'm') : ''}</div>`; };
   const assignKpi = () => { const w = now.assigns.map(x => x.wait), m = median(w); return `<div class="kpi"><span>Time to assign</span><b>${m === null ? '–' : dur(m)}</b><small>${w.length ? `median of ${w.length}. P90 ${dur(p90(w))}` : 'No assignments recorded in this period'}</small>${prev ? delta(m, median(prev.assigns.map(x => x.wait)), 'm') : ''}</div>`; };
   const csatKpi = () => { const x = (data.csat || []).filter(v => v[0] >= a && v[0] <= end), n = x.reduce((t, v) => t + v[2], 0), filtered = s.agent || s.source; return `<div class="kpi"><span>Customer rating</span><b>${n ? (x.reduce((t, v) => t + v[1] * v[2], 0) / n).toFixed(1) + ' / 5' : '–'}</b><small>${n ? plural(n, 'rating') + (filtered ? ', whole team' : '') : 'No ratings in this period'}</small></div>`; };
   const inT = a => a.filter(r => r.wait <= TARGET).length, rate = x => x.length ? Math.round(inT(x) / x.length * 100) : null;
